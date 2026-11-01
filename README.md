@@ -231,6 +231,26 @@ elsewhere.
 Do not re-add the Google Fonts `<link>` tags. That would reintroduce the only
 third-party request on the site and make the privacy page inaccurate.
 
+## Content Security Policy
+
+Every page carries a `<meta http-equiv="Content-Security-Policy">` right after
+`<meta charset>`. GitHub Pages cannot send response headers, so the policy has
+to live in the HTML, which has two consequences:
+
+- It is **enforced** - a meta tag cannot be Report-Only. Anything not on the
+  list is blocked, not just logged.
+- `frame-ancestors` is ignored in a meta tag, so it is left out; clickjacking
+  protection needs a host that sends headers (e.g. Cloudflare Pages `_headers`).
+
+`script-src` allows inline scripts by sha256 hash: the two GA4 blocks in every
+`<head>` (Consent Mode default and `gtag('config')`), plus one each in
+`lab/scrub/`, `lab/space/` and `space-effect/privacy/`. **Editing any inline
+script, even whitespace, changes its hash and the browser will refuse to run
+it** - DevTools prints the expected `sha256-...` value in the error; add it to
+the meta tag on every page (search-and-replace the whole `content="..."`).
+A new third-party script, image, font or form endpoint likewise needs its host
+added to the matching directive.
+
 ## Estimator backend - Google Sheet + automated reply
 
 The estimator posts to a **Google Apps Script** you own. That one script does
