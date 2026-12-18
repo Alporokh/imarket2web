@@ -230,6 +230,7 @@
         .then(function (r) { return r.json(); })
         .then(function (res) {
           if (res && res.success) {
+            if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_type: 'contact', language: (document.documentElement.lang || '').slice(0, 2) });
             form.innerHTML =
               '<div class="contact-done">' +
               '<span class="mono">' + W.gotIt + '</span>' +

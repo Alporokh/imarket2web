@@ -947,6 +947,7 @@ function wireForm() {
         ok = out.success;
         if (!ok) throw new Error(out.message || "Submission failed");
       }
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_type: 'estimate', language: (document.documentElement.lang || '').slice(0, 2) });
       status.className = "form-status is-ok";
       status.textContent = T("Sent. Check your inbox - the estimate is on its way.");
       form.reset();

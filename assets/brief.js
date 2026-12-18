@@ -179,6 +179,7 @@
         var res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload) });
         var out = await res.json();
         if (!out.success) throw new Error(out.message || 'Submission failed');
+        if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_type: 'brief', language: (document.documentElement.lang || '').slice(0, 2) });
         status.className = 'form-status is-ok';
         status.textContent = M.sent;
         form.reset();

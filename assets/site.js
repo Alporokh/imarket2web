@@ -107,3 +107,32 @@
     track.classList.add('is-looped');
   }
 })();
+
+/* ---- GA4: contact clicks -------------------------------------------------
+   One delegated listener, so links built later by script (the contact pop-up,
+   form "thank you" notes) are counted too. Sent as `contact_click` with the
+   method, so GA4 can tell a phone tap from an email or a messenger. Consent
+   Mode still applies: until the visitor allows analytics these go out as
+   cookie-free pings. Form submissions send `generate_lead` from the form
+   scripts themselves (contact.js, brief.js, estimator.js), only on success. */
+(function () {
+  if (typeof window.gtag !== 'function') return;
+  function method(href) {
+    if (/^tel:/i.test(href)) return 'phone';
+    if (/^mailto:/i.test(href)) return 'email';
+    if (/wa\.me|whatsapp\.com/i.test(href)) return 'whatsapp';
+    if (/t\.me\/|telegram\./i.test(href)) return 'telegram';
+    return '';
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var m = method(a.getAttribute('href') || '');
+    if (!m) return;
+    window.gtag('event', 'contact_click', {
+      method: m,
+      page_location: location.href,
+      language: (document.documentElement.lang || '').slice(0, 2)
+    });
+  }, true);
+})();
