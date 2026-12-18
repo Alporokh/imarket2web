@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  Cover for the "marketing a business in Poland / promocja firmy" guide, in the
+  same system as the other blog covers (1200x800, site fonts and colours).
+  The language comes from the hash: business-plan-cover.html#pl (en, pl, uk, ru).
+  Render with headless Chrome, see tools/covers/render.sh.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  html, body { margin: 0; padding: 0; width: 1200px; height: 800px; overflow: hidden; background: #F3F0E9; }
+  .cv { position: relative; width: 1200px; height: 800px; box-sizing: border-box; padding: 64px 72px; color: #17171A; font-family: 'Jura', sans-serif;
+        background-color: #F3F0E9;
+        background-image: linear-gradient(#E4DFD4 1px, transparent 1px), linear-gradient(90deg, #E4DFD4 1px, transparent 1px);
+        background-size: 100px 100px; background-position: -1px -1px; }
+  .mono { font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; }
+  .kicker { position: absolute; left: 72px; top: 64px; font-size: 17px; color: #5A5750; display: flex; align-items: center; gap: 14px; }
+  .kicker i { width: 12px; height: 12px; background: #1668D8; display: block; }
+  .logo { position: absolute; right: 72px; top: 58px; font-family: 'Archivo', sans-serif; font-weight: 800; letter-spacing: -0.05em; font-size: 34px; color: #17171A; }
+  .logo span { color: #1668D8; }
+  h1 { position: absolute; left: 72px; top: 150px; width: 520px; margin: 0; font-weight: 500; font-size: 64px; line-height: 1.04; letter-spacing: -0.02em; }
+  h1 em { font-style: normal; color: #1668D8; display: block; }
+  .steps { position: absolute; left: 72px; top: 520px; display: flex; flex-direction: column; gap: 16px; font-size: 22px; }
+  .steps div { display: flex; align-items: center; gap: 16px; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: 'Exo 2', sans-serif; font-size: 13px; font-weight: 600; }
+  .dot.on { background: #1668D8; color: #fff; }
+  .dot.off { border: 1.5px solid #CFC9BC; color: #8A857B; }
+  .card { position: absolute; right: 72px; top: 132px; width: 480px; height: 520px; box-sizing: border-box; background: #fff; border: 1px solid #E2DDD2; border-radius: 28px; padding: 34px 34px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #6E6A61; padding-bottom: 18px; border-bottom: 1px solid #ECE8DF; }
+  .card-head b { font-weight: 500; color: #1668D8; }
+  .row { display: grid; grid-template-columns: 104px 1fr; gap: 10px 12px; padding: 29px 0; border-bottom: 1px solid #ECE8DF; align-items: center; }
+  .row:last-child { border-bottom: 0; }
+  .row .m { white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #8A857B; text-transform: uppercase; grid-row: span 2; }
+  .row .t { font-size: 22px; font-weight: 600; color: #17171A; }
+  .row .bar { height: 8px; border-radius: 99px; background: #EDE9E0; overflow: hidden; }
+  .row .bar i { display: block; height: 100%; border-radius: 99px; background: #1668D8; }
+  .row.muted .t { color: #9A958A; font-weight: 500; }
+  .row.muted .bar i { background: #D9D4C9; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 56px; display: flex; justify-content: space-between; font-size: 16px; color: #6E6A61; padding-top: 26px; border-top: 1px solid #DDD7CB; }
+</style>
+</head>
+<body>
+<div class="cv">
+  <div class="kicker mono"><i></i><span id="kicker"></span></div>
+  <div class="logo">imarket<span>2web</span></div>
+  <h1 id="title"></h1>
+  <div class="steps" id="steps"></div>
+  <div class="card">
+    <div class="card-head mono"><span id="cardhead"></span><b id="city"></b></div>
+    <div id="rows"></div>
+  </div>
+  <div class="foot mono"><span id="url"></span><span id="read"></span></div>
+</div>
+<script>
+const T = {
+  en: { kicker: 'Local SEO · Guide', title: 'Marketing a business<em>in Poland</em>', steps: ['Google profile', 'Reviews', 'Website and ads'],
+        head: '3-month plan', city: 'PL', url: 'imarket2web.com/insights', read: '9 min read',
+        rows: [['Wk 1-2', 'Google Business Profile', 100], ['Month 1', 'Reviews and directories', 80], ['Month 2', 'Website in Polish', 55], ['Month 3', 'Google Ads, if it pays', 20]] },
+  pl: { kicker: 'Marketing · Poradnik', title: 'Promocja firmy<em>w internecie</em>', steps: ['Profil w Google', 'Opinie', 'Strona i reklama'],
+        head: 'Plan na 3 miesiące', city: 'PL', url: 'imarket2web.com/pl/blog', read: '9 min czytania',
+        rows: [['Tydz. 1-2', 'Wizytówka Google', 100], ['Mies. 1', 'Opinie i katalogi', 80], ['Mies. 2', 'Strona z usługami', 55], ['Mies. 3', 'Google Ads, jeśli się opłaca', 20]] },
+  uk: { kicker: 'Локальне SEO · Посібник', title: 'Просування бізнесу<em>в Польщі</em>', steps: ['Профіль у Google', 'Відгуки', 'Сайт і реклама'],
+        head: 'План на 3 місяці', city: 'PL', url: 'imarket2web.com/uk/blog', read: '9 хв читання',
+        rows: [['Тиж. 1-2', 'Гугл Бізнес-профіль', 100], ['Міс. 1', 'Відгуки й каталоги', 80], ['Міс. 2', 'Сайт польською', 55], ['Міс. 3', 'Google Ads, якщо окупиться', 20]] },
+  ru: { kicker: 'Локальное SEO · Руководство', title: 'Продвижение бизнеса<em>в Польше</em>', steps: ['Профиль в Google', 'Отзывы', 'Сайт и реклама'],
+        head: 'План на 3 месяца', city: 'PL', url: 'imarket2web.com/ru/blog', read: '9 мин чтения',
+        rows: [['Нед. 1-2', 'Гугл Бизнес Профиль', 100], ['Мес. 1', 'Отзывы и каталоги', 80], ['Мес. 2', 'Сайт на польском', 55], ['Мес. 3', 'Google Ads, если окупится', 20]] }
+};
+const L = T[(location.hash || '#en').slice(1)] || T.en;
+document.documentElement.lang = (location.hash || '#en').slice(1);
+document.getElementById('kicker').textContent = L.kicker;
+document.getElementById('title').innerHTML = L.title;
+document.getElementById('cardhead').textContent = L.head;
+document.getElementById('city').textContent = L.city;
+document.getElementById('url').textContent = L.url;
+document.getElementById('read').textContent = L.read;
+document.getElementById('steps').innerHTML = L.steps.map((s, i) =>
+  `<div><span class="dot ${i < 2 ? 'on' : 'off'}">${i < 2 ? '&#10003;' : i + 1}</span>${s}</div>`).join('');
+document.getElementById('rows').innerHTML = L.rows.map((r, i) =>
+  `<div class="row${i === 3 ? ' muted' : ''}"><span class="m">${r[0]}</span><span class="t">${r[1]}</span><span class="bar"><i style="width:${r[2]}%"></i></span></div>`).join('');
+</script>
+</body>
+</html>
