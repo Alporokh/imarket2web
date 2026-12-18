@@ -1,0 +1,44 @@
+# Tell Bing (and the other IndexNow engines) about changed pages on every push
+# to main. The key file at the site root proves the site is ours. Waits for
+# GitHub Pages to publish first, so the engines fetch the new version.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Collect changed page URLs
+        id: urls
+        run: |
+          git diff --name-only HEAD^ HEAD -- '*.html' \
+            | grep -vE '^(lab|space-effect)/|^404\.html$' \
+            | sed -E 's#(^|/)index\.html$#\1#; s#^#https://imarket2web.com/#' > urls.txt || true
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+          cat urls.txt
+      - name: Wait for GitHub Pages to publish
+        if: steps.urls.outputs.count != '0'
+        run: sleep 120
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import json
+          urls = [u.strip() for u in open('urls.txt') if u.strip()]
+          json.dump({
+              "host": "imarket2web.com",
+              "key": "7896769fba25baa640090166d0f04289",
+              "keyLocation": "https://imarket2web.com/7896769fba25baa640090166d0f04289.txt",
+              "urlList": urls[:10000],
+          }, open('payload.json', 'w'))
+          PY
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" --fail-with-body \
+            -X POST -H "Content-Type: application/json; charset=utf-8" \
+            --data @payload.json https://api.indexnow.org/indexnow
