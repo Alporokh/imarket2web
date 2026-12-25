@@ -307,10 +307,20 @@ Apps Script cannot answer a CORS preflight. Sending the body as a plain string
 makes it a "simple" request, which skips the preflight entirely. Do not add a
 `Content-Type: application/json` header to that fetch - it will start failing.
 
-## Insights (`/insights/`)
+## Insights (`/insights/` and the three blogs)
 
-The blog section, using the space hero. Currently an honest empty state with the
-planned article queue rather than filler posts.
+The hero is a map of Europe with Santa flying over it (`assets/europe.js`,
+`assets/europe.css`, `images/europe/`). EU members are blue. Gold marks the ten
+countries on their way in: the nine official candidates plus Kosovo, which has
+applied (European Commission enlargement package, November 2026).
+
+- Borders are Natural Earth 1:10m (public domain), from its Ukrainian edition,
+  so Crimea is part of Ukraine. The default edition draws it as Russian: do not
+  swap it in. Kosovo comes from the default edition.
+- When a country joins, move its `<path>` in `map.svg` to the blue group and
+  change the counts and the image description on all four pages.
+- After the holidays, remove the `europe-santa` image and the `europe.js` script
+  tag from the four pages. The map stays.
 
 **To publish the first article:** delete the `.empty-state` block in
 `insights/index.html` and uncomment the article grid below it. Each article is
@@ -318,23 +328,39 @@ its own folder, e.g. `insights/why-one-page-per-treatment/index.html`.
 
 ## Hero - the walk
 
-The four home pages open on a night street in Poznań. Scrolling walks down it:
-each shop is a real client with their real website in the window, and the last
-shop is empty and carries the visitor's name. `assets/walk.js` draws it,
-`assets/walk.css` lays it out, and the pattern comes from the MIT-licensed
-[walk-in skill](https://github.com/Motionsites-AI/walk-in-skill).
+The four home pages open on a snowy old-town street at dusk. Scrolling walks
+down it: each shop is a real client with their real website in the display
+window, and the last shop, on a small square, carries the visitor's name.
+`assets/walk.js` draws it, `assets/walk.css` lays it out, and the pattern comes
+from the MIT-licensed [walk-in skill](https://github.com/Motionsites-AI/walk-in-skill).
 
-- **No film and no library.** The houses are painted into canvases in the
-  browser and shown with WebGL2.
-- **Nothing runs until the visitor scrolls, taps, types or moves the pointer.**
-  Until then the page shows `images/walk/street.webp` (or `street-tall.webp`).
+- **Six pictures, no library.** `images/walk/` holds the opening view
+  (`snow.webp`), four pictures with two house fronts each (`shops-1` to
+  `shops-4`) and the last square. They were made with Nano Banana 2.
+  `ground.webp` is the opening's snow laid flat. `walk.js` builds a 3D street
+  from them with WebGL2 and stands the screenshots behind the shop windows.
+- **Nothing runs or downloads until the visitor scrolls, taps, types or moves
+  the pointer.** Until then the page shows `snow.webp` (or `snow-tall.webp`).
+- **Falling snow** stops 18 seconds after the last interaction, and all drawing
+  stops with it.
 - **Reduced motion, no WebGL2, no scripts, or a phone held sideways:** the still
   stays and the captions become a plain list of clients.
 
-**To add a client:** add an `<li data-img data-sign data-mark>` to `.walk-stops`
-on all four home pages, change the "1 of 8" counts, and add a row to `HOUSES`
-in `walk.js` (side, slot, colours, roof). If the opening view changes, take new
-stills of the first frame, or the picture will jump when the street wakes up.
+**To add a client:** add an `<li data-img>` to `.walk-stops` on all four home
+pages and change the "1 of 8" counts. The street grows by itself. From the ninth
+client on, house fronts repeat until `HOUSES` in `walk.js` gets a new one.
+`snow-tall.webp` is a capture of the first frame on a phone. If the opening view
+changes, take a new one, or the picture will jump when the walk wakes up.
+
+The shop windows are lit in neutral white, like studio spotlights. The colour is
+in the pictures themselves; `walk.js` adds two soft lights per window.
+
+## Service heroes - fireworks
+
+`assets/fireworks.js` puts fireworks behind the text of any hero marked
+`data-fireworks`: all service pages, the services overview and the free audit
+page, in every language. It starts after the page has loaded and rests 40
+seconds after the last input. To end the show, remove the script tag.
 
 ## Section 05 - the eight steps shuffle and deal
 
@@ -639,7 +665,8 @@ particle grid cannot be finer than the pixels it samples.
 
 ### The estimate scene
 
-`/estimate/` uses `images/earth-beauty-hero.webp` (2400x1029, 99 KB), the work
+The price calculators had this scene until December 2026 and are plain dark now.
+`/estimate/` used `images/earth-beauty-hero.webp` (2400x1029, 99 KB), the work
 page keeps `orbit-scene.webp`. Each page sets its own via `--orbit-img` and the
 canvas `data-src`.
 
@@ -748,29 +775,9 @@ shapes; squeezing the brief into the Leads columns would have lost most of it.
 
 ### The services hero
 
-`images/services-hero.webp` (1920x1080, 218 KB) with two CSS animations over it.
-Both are CSS rather than JS, so they run off the main thread and cost nothing to
-keep going.
-
-**The planet turns.** The image is inset 5-7% past the frame on every side, so it
-can drift horizontally without an edge ever entering view. 108s, `ease-in-out`,
-`alternate` - slow enough that the reversal is not perceptible, which is what
-lets a two-way animation read as one-way rotation.
-
-**The sun blooms.** A radial bloom centred on **56% across, 20% down** - measured
-from the photograph's brightest pixel, not guessed - swelling and fading on a
-19s loop, so it crests rather than pulses. `mix-blend-mode: screen` so it adds
-light instead of painting a disc on top.
-
-The two periods, 108s and 19s, are deliberately not related. Equal or harmonic
-periods make a scene read as one mechanism rather than two things that happen to
-share a sky.
-
-Reduced motion keeps the scene and drops the movement.
-
-To swap the image: replace the file and re-measure the brightest point, because
-the bloom position is tied to where the sun actually is. The snippet that finds
-it is in the commit for this change.
+A plain dark sky: twinkling lights (`assets/twinkle.js`) and the holiday
+fireworks. The earlier scene with the Earth, the moon and two glowing portals
+was removed in December 2026; it is in git history if it is ever wanted back.
 
 ## Lists
 
@@ -818,7 +825,7 @@ glyph actually rendered rather than trusting the font resolved.
 
 ## Cache-busting images
 
-`images/services-hero-v2.webp` carries a version in its name deliberately.
+Give an image that may change a version in its name, such as `cover-v2.webp`.
 Replacing an image **in place** leaves everyone who has already visited looking
 at the cached old one - GitHub Pages sends `Cache-Control: max-age=600` and
 browsers hold it longer than that. Bump the number when the photograph changes

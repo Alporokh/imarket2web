@@ -118,7 +118,7 @@
       return;
     }
 
-    // One frame before anything is observed, for the same reason as portal.js:
+    // One frame before anything is observed, because
     // an observer that fires late, or never, must not be the difference
     // between the grid existing and not.
     frame(0);

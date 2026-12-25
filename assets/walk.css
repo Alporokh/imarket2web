@@ -9,17 +9,17 @@
 .walk { position: relative; isolation: isolate; --bar: 73px; }
 @media (min-width: 981px) { .walk { --bar: 82px; } }
 .walk-still, .walk canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.walk-still { background: #0d1326 url("../images/walk/street.webp") center / cover no-repeat; }
+.walk-still { background: #1b2a45 url("../images/walk/snow.webp") center / cover no-repeat; }
 .walk canvas { opacity: 0; transition: opacity .5s ease; display: block; }
 .walk.is-live canvas { opacity: 1; }
 .walk .hero--matrix { position: relative; z-index: 2; }
 .walk .hero--matrix .lead { color: #D3CEC4; }
 .walk .langs > .mono { color: var(--on-dark-2); }
-/* Keeps the copy readable over the houses */
+/* Keeps the copy readable over the pictures */
 .walk-stage::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; transition: opacity .6s ease;
   background:
-    linear-gradient(90deg, rgba(13,15,24,.82) 0%, rgba(13,15,24,.66) 36%, rgba(13,15,24,.2) 58%, transparent 74%),
+    linear-gradient(90deg, rgba(10,13,24,.88) 0%, rgba(10,13,24,.76) 38%, rgba(10,13,24,.26) 58%, transparent 74%),
     linear-gradient(0deg, rgba(13,15,24,.75), transparent 26%);
 }
 .walk-shade, .walk-bar, .walk-hint, .walk-end { display: none; }
@@ -32,8 +32,8 @@
 .walk-stops a:hover { color: var(--blue-light); }
 
 @media (max-width: 800px), (max-aspect-ratio: 4/5) {
-  .walk-still { background-image: url("../images/walk/street-tall.webp"); }
-  .walk-stage::after { background: linear-gradient(180deg, rgba(13,15,24,.66) 0%, rgba(13,15,24,.58) 60%, rgba(13,15,24,.3) 100%); }
+  .walk-still { background-image: url("../images/walk/snow-tall.webp"); }
+  .walk-stage::after { background: linear-gradient(180deg, rgba(10,13,24,.78) 0%, rgba(10,13,24,.68) 60%, rgba(13,15,24,.3) 100%); }
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 520px) {
@@ -46,10 +46,10 @@
   .walk.is-walking .walk-stage::after { opacity: 0; }
 
   .walk:not(.is-plain) .walk-shade { display: block; position: absolute; inset: auto 0 0; height: 52%; z-index: 1; opacity: 0;
-    background: linear-gradient(0deg, rgba(9,11,19,.92), rgba(9,11,19,.55) 45%, transparent); transition: opacity .6s ease; }
+    background: linear-gradient(0deg, rgba(9,11,19,.95), rgba(9,11,19,.72) 48%, transparent); transition: opacity .6s ease; }
   .walk.is-walking .walk-shade { opacity: 1; }
 
-  /* Captions: one at a time, over the street */
+  /* Captions: one at a time, over the pictures */
   .walk:not(.is-plain) .walk-stops { position: static; display: block; padding-top: 0; padding-bottom: 0; }
   .walk:not(.is-plain) .walk-stops > li,
   .walk:not(.is-plain) .walk-end {
@@ -89,6 +89,7 @@
   @media (max-width: 980px) {
     .walk:not(.is-plain) { height: calc(var(--stage) * 7.4); }
     .walk:not(.is-plain) .walk-hint { bottom: 12px; }
+    .walk:not(.is-plain) .walk-shade { height: 62%; }
     .walk:not(.is-plain) .walk-stops > li, .walk:not(.is-plain) .walk-end { bottom: 64px; }
     .walk:not(.is-plain) .walk-hint span { display: none; }
   }
