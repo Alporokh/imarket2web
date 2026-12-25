@@ -52,7 +52,7 @@
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
-  <link rel="stylesheet" href="../../assets/site.css?v=2026-12-27">
+  <link rel="stylesheet" href="../../assets/site.css?v=2026-12-27b">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -381,57 +381,7 @@
         <a href="../../ru/">Главная</a><span>/</span><span aria-current="page">Услуги</span>
       </nav>
     </div>
-    <div class="svc-hero" data-fireworks data-portal data-twinkle data-twinkle-color="255,235,200">
-      <!-- Layers, because they move at different rates: the planet turns, the
-           sun blooms where it actually is in the photograph, two portals open
-           over the top of both, and the scrim keeps the copy readable over
-           all of it. The portals are drawn by portal.js on a single canvas
-           and only if WebGL is there - without it this is the scene it always
-           was. Each [data-portal-item] below is one portal; they are hidden
-           because they are configuration, not content. -->
-      <div class="svc-hero-bg" aria-hidden="true"></div>
-
-      <!-- The hero without WebGL. See .svc-hero-css in site.css: it is
-           removed the moment the real portals draw. -->
-      <div class="svc-hero-css" aria-hidden="true"></div>
-
-      <!-- The lens: looks through the photograph, winding it inward. -->
-      <div data-portal-item hidden
-           data-portal-image="../../images/services-hero-v2.webp"
-           data-portal-count="1600"
-           data-portal-radius="0.34"
-           data-portal-x="0.74"
-           data-portal-y="0.46"
-           data-portal-swirl="0.35"
-           data-portal-glow="1"
-           data-portal-flow="in"
-           data-portal-color-a="#1668D8"
-           data-portal-color-b="#9FD2FF"
-           data-portal-cursor="0.07"></div>
-
-      <!-- The sun, sat on the warm core of the photograph at (0.90, 0.26).
-           No image: sampling the photograph there would only drag the Earth
-           into it. Procedural plasma instead - wide rim so the edge reads as
-           a corona rather than a ring, high turbulence, and the wind blowing
-           outward instead of in. -->
-      <div data-portal-item hidden
-           data-portal-count="900"
-           data-portal-radius="0.17"
-           data-portal-x="0.90"
-           data-portal-y="0.26"
-           data-portal-swirl="0.9"
-           data-portal-turb="1.5"
-           data-portal-rim="0.16"
-           data-portal-glow="1.15"
-           data-portal-fill="1"
-           data-portal-speed="0.7"
-           data-portal-flow="out"
-           data-portal-color-a="#FF9A3C"
-           data-portal-color-b="#FFF2CC"
-           data-portal-cursor="0.02"></div>
-      <div class="svc-hero-sun" aria-hidden="true"></div>
-      <div class="svc-hero-scrim" aria-hidden="true"></div>
-
+    <div class="svc-hero" data-fireworks data-twinkle data-twinkle-color="255,235,200">
       <div class="wrap svc-hero-copy">
         <p class="tag tag--dark tag--h1">Услуги · Познань и удаленно</p>
         <h1 class="d h2-xl">SEO, сайты и видимость в AI. <span class="accent">Столько, сколько нужно.</span></h1>
@@ -806,7 +756,6 @@
 
 <script src="../../assets/site.js?v=2026-12-18" defer></script>
 <script src="../../assets/fireworks.js?v=2026-12-27" defer></script>
-<script src="../../assets/portal.js?v=2026-09-27" defer></script>
 <script src="../../assets/twinkle.js?v=2026-09-27" defer></script>
 <script src="../../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../../assets/contact.js?v=2026-12-18" defer></script>
