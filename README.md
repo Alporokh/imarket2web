@@ -774,29 +774,9 @@ shapes; squeezing the brief into the Leads columns would have lost most of it.
 
 ### The services hero
 
-`images/services-hero.webp` (1920x1080, 218 KB) with two CSS animations over it.
-Both are CSS rather than JS, so they run off the main thread and cost nothing to
-keep going.
-
-**The planet turns.** The image is inset 5-7% past the frame on every side, so it
-can drift horizontally without an edge ever entering view. 108s, `ease-in-out`,
-`alternate` - slow enough that the reversal is not perceptible, which is what
-lets a two-way animation read as one-way rotation.
-
-**The sun blooms.** A radial bloom centred on **56% across, 20% down** - measured
-from the photograph's brightest pixel, not guessed - swelling and fading on a
-19s loop, so it crests rather than pulses. `mix-blend-mode: screen` so it adds
-light instead of painting a disc on top.
-
-The two periods, 108s and 19s, are deliberately not related. Equal or harmonic
-periods make a scene read as one mechanism rather than two things that happen to
-share a sky.
-
-Reduced motion keeps the scene and drops the movement.
-
-To swap the image: replace the file and re-measure the brightest point, because
-the bloom position is tied to where the sun actually is. The snippet that finds
-it is in the commit for this change.
+A plain dark sky: twinkling lights (`assets/twinkle.js`) and the holiday
+fireworks. The earlier scene with the Earth, the moon and two glowing portals
+was removed in December 2026; it is in git history if it is ever wanted back.
 
 ## Lists
 
@@ -844,7 +824,7 @@ glyph actually rendered rather than trusting the font resolved.
 
 ## Cache-busting images
 
-`images/services-hero-v2.webp` carries a version in its name deliberately.
+Give an image that may change a version in its name, such as `cover-v2.webp`.
 Replacing an image **in place** leaves everyone who has already visited looking
 at the cached old one - GitHub Pages sends `Cache-Control: max-age=600` and
 browsers hold it longer than that. Bump the number when the photograph changes
