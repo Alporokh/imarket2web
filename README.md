@@ -665,7 +665,8 @@ particle grid cannot be finer than the pixels it samples.
 
 ### The estimate scene
 
-`/estimate/` uses `images/earth-beauty-hero.webp` (2400x1029, 99 KB), the work
+The price calculators had this scene until December 2026 and are plain dark now.
+`/estimate/` used `images/earth-beauty-hero.webp` (2400x1029, 99 KB), the work
 page keeps `orbit-scene.webp`. Each page sets its own via `--orbit-img` and the
 canvas `data-src`.
 
