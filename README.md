@@ -316,34 +316,25 @@ planned article queue rather than filler posts.
 `insights/index.html` and uncomment the article grid below it. Each article is
 its own folder, e.g. `insights/why-one-page-per-treatment/index.html`.
 
-## Hero - Matrix rain
+## Hero - the walk
 
-`assets/matrix.js` draws falling characters behind the hero copy. The old
-screenshot placeholders are gone; the hero is now one column with the rain
-behind it.
+The four home pages open on a night street in Poznań. Scrolling walks down it:
+each shop is a real client with their real website in the window, and the last
+shop is empty and carries the visitor's name. `assets/walk.js` draws it,
+`assets/walk.css` lays it out, and the pattern comes from the MIT-licensed
+[walk-in skill](https://github.com/Motionsites-AI/walk-in-skill).
 
-**Colours** are two CSS variables in `site.css`:
+- **No film and no library.** The houses are painted into canvases in the
+  browser and shown with WebGL2.
+- **Nothing runs until the visitor scrolls, taps, types or moves the pointer.**
+  Until then the page shows `images/walk/street.webp` (or `street-tall.webp`).
+- **Reduced motion, no WebGL2, no scripts, or a phone held sideways:** the still
+  stays and the captions become a plain list of clients.
 
-```css
-:root {
-  --matrix-head: #7CBAF8;      /* leading glyph */
-  --matrix-body: 255,255,255;  /* the trail, as r,g,b */
-}
-```
-
-Defaults are white with a brand-blue leading glyph, because film-green fights
-the palette. **For classic green:** `--matrix-head: #7CFFB2;` and
-`--matrix-body: 120,255,170;`. Nothing else changes.
-
-The glyphs are code characters rather than katakana - braces, tags, operators,
-hex - since the brief was "as if someone writes code".
-
-Costs close to nothing: one canvas, throttled to 24fps, and it stops entirely
-when the hero scrolls out of view or the tab is hidden. Reduced motion renders
-one static frame, so the texture survives and the movement goes.
-
-A radial mask keeps the rain off the headline. If you change the hero copy
-width, adjust `.matrix-hero::after`.
+**To add a client:** add an `<li data-img data-sign data-mark>` to `.walk-stops`
+on all four home pages, change the "1 of 8" counts, and add a row to `HOUSES`
+in `walk.js` (side, slot, colours, roof). If the opening view changes, take new
+stills of the first frame, or the picture will jump when the street wakes up.
 
 ## Section 05 - the eight steps shuffle and deal
 
