@@ -63,10 +63,10 @@
   <link rel="preload" href="../assets/fonts/jura-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- The hero's still. The two media queries mirror walk.css. -->
-  <link rel="preload" as="image" href="../images/walk/street-tall.webp" media="(max-width: 800px), (max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" as="image" href="../images/walk/street.webp" media="(min-width: 800.1px) and (min-aspect-ratio: 4001/5000)" fetchpriority="high">
+  <link rel="preload" as="image" href="../images/walk/orbit-tall.webp" media="(max-width: 800px), (max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="../images/walk/orbit.webp" media="(min-width: 800.1px) and (min-aspect-ratio: 4001/5000)" fetchpriority="high">
   <link rel="stylesheet" href="../assets/site.css?v=2026-12-18">
-  <link rel="stylesheet" href="../assets/walk.css?v=2026-12-25">
+  <link rel="stylesheet" href="../assets/walk.css?v=2026-12-26">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -361,7 +361,7 @@
 <main id="main">
 
   <!-- ================= HERO ================= -->
-  <!-- The walk: see assets/walk.js. Each <li> below is one shop on the street. -->
+  <!-- The walk: see assets/walk.js. Each <li> below is one screen on the station. -->
   <section class="dark walk" data-walk>
     <div class="wrap hero--matrix">
       <p class="tag tag--dark tag--h1">Agencja SEO · Poznań</p>
@@ -383,12 +383,12 @@
       <div class="walk-still"></div>
       <canvas aria-hidden="true"></canvas>
       <div class="walk-shade"></div>
-      <div class="wrap walk-hint"><span aria-hidden="true">Przewiń i przejdź się ulicą moich klientów</span><a href="#services">Pomiń spacer</a></div>
+      <div class="wrap walk-hint"><span aria-hidden="true">Przewiń i wleć na stację moich klientów</span><a href="#services">Pomiń lot</a></div>
       <div class="walk-bar" aria-hidden="true"><i></i></div>
 
     <ul class="wrap walk-stops" aria-label="Wybrani klienci">
-      <li data-img="../images/work/permanent-guru.webp" data-sign="PERMANENT GURU" data-mark="PG">
-        <p class="num mono">Lokal 1 z 8</p>
+      <li data-img="../images/work/permanent-guru.webp">
+        <p class="num mono">Ekran 1 z 8</p>
         <a class="d" href="../pl/realizacje/permanent-guru/">Permanent Guru</a>
         <p class="sub">Makijaż permanentny i paznokcie, Poznań</p>
         <div class="row">
@@ -396,8 +396,8 @@
           <a class="url" href="https://permanentguru.com" target="_blank" rel="noopener">permanentguru.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (otwiera stronę klienta w nowej karcie)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/massage4you.webp" data-sign="MASSAGE4YOU" data-mark="M4Y">
-        <p class="num mono">Lokal 2 z 8</p>
+      <li data-img="../images/work/massage4you.webp">
+        <p class="num mono">Ekran 2 z 8</p>
         <a class="d" href="../pl/realizacje/massage4you/">Massage4You</a>
         <p class="sub">Masaż i wellness, Jeżyce, Poznań</p>
         <div class="row">
@@ -405,8 +405,8 @@
           <a class="url" href="https://massage-4-you.com" target="_blank" rel="noopener">massage-4-you.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (otwiera stronę klienta w nowej karcie)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/costas.webp" data-sign="COSTAS" data-mark="C">
-        <p class="num mono">Lokal 3 z 8</p>
+      <li data-img="../images/work/costas.webp">
+        <p class="num mono">Ekran 3 z 8</p>
         <a class="d" href="../pl/realizacje/costas/">COSTAS</a>
         <p class="sub">Salon kosmetyczny i szkoła, Wilda, Poznań</p>
         <div class="row">
@@ -414,8 +414,8 @@
           <a class="url" href="https://costas.pl" target="_blank" rel="noopener">costas.pl<span class="ext" aria-hidden="true">↗</span><span class="vh"> (otwiera stronę klienta w nowej karcie)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/stin-tattoo.webp" data-sign="STIN TATTOO STUDIO" data-mark="ST">
-        <p class="num mono">Lokal 4 z 8</p>
+      <li data-img="../images/work/stin-tattoo.webp">
+        <p class="num mono">Ekran 4 z 8</p>
         <a class="d" href="../pl/realizacje/stin-tattoo-studio/">Stin Tattoo Studio</a>
         <p class="sub">Studio tatuażu, Malá Strana, Praga</p>
         <div class="row">
@@ -423,8 +423,8 @@
           <a class="url" href="https://stintattoostudio.com" target="_blank" rel="noopener">stintattoostudio.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (otwiera stronę klienta w nowej karcie)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/beauty-massage.webp" data-sign="BEAUTY MASSAGE" data-mark="BM">
-        <p class="num mono">Lokal 5 z 8</p>
+      <li data-img="../images/work/beauty-massage.webp">
+        <p class="num mono">Ekran 5 z 8</p>
         <a class="d" href="../pl/realizacje/beauty-massage/">Beauty Massage</a>
         <p class="sub">Gabinet masażu, Nusle, Praga 4</p>
         <div class="row">
@@ -432,8 +432,8 @@
           <a class="url" href="https://beautymassage.cz" target="_blank" rel="noopener">beautymassage.cz<span class="ext" aria-hidden="true">↗</span><span class="vh"> (otwiera stronę klienta w nowej karcie)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/migrona.webp" data-sign="MIGRONA OÜ" data-mark="M">
-        <p class="num mono">Lokal 6 z 8</p>
+      <li data-img="../images/work/migrona.webp">
+        <p class="num mono">Ekran 6 z 8</p>
         <a class="d" href="../pl/realizacje/migrona/">Migrona OÜ</a>
         <p class="sub">Spedycja międzynarodowa, Tallinn</p>
         <div class="row">
@@ -441,16 +441,16 @@
           <a class="url" href="https://migronaou.com" target="_blank" rel="noopener">migronaou.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (otwiera stronę klienta w nowej karcie)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/kevuru-games.webp" data-sign="KEVURU GAMES" data-mark="KG">
-        <p class="num mono">Lokal 7 z 8</p>
+      <li data-img="../images/work/kevuru-games.webp">
+        <p class="num mono">Ekran 7 z 8</p>
         <a class="d" href="../pl/realizacje/kevuru-games/">Kevuru Games</a>
         <p class="sub">Game art i development, USA / Polska</p>
         <div class="row">
           <a class="btn-ghost more" href="../pl/realizacje/kevuru-games/" tabindex="-1" aria-hidden="true">Zobacz realizację</a>
         </div>
       </li>
-      <li data-img="../images/work/pasjonaci-rekrutacji.webp" data-sign="PASJONACI REKRUTACJI" data-mark="PR">
-        <p class="num mono">Lokal 8 z 8</p>
+      <li data-img="../images/work/pasjonaci-rekrutacji.webp">
+        <p class="num mono">Ekran 8 z 8</p>
         <a class="d" href="https://pasjonacirekrutacji.pl/" target="_blank" rel="noopener">Pasjonaci Rekrutacji<span class="vh"> (otwiera stronę klienta w nowej karcie)</span></a>
         <p class="sub">Agencja rekrutacyjna, Poznań</p>
         <div class="row">
@@ -460,7 +460,7 @@
     </ul>
 
     <div class="walk-end" data-sign="TWOJA FIRMA" data-query="Twoja usługa Poznań">
-      <p class="d">Na tej ulicy jest miejsce na Twoją firmę.</p>
+      <p class="d">Na tej stacji jest miejsce na Twoją firmę.</p>
       <p>Zacznij od darmowego audytu SEO i sprawdź, jak dziś znajdują Cię klienci.</p>
       <div class="hero-ctas">
         <a href="../pl/audyt-seo/" class="btn">Zamów darmowy audyt SEO</a>
@@ -867,7 +867,7 @@
 <script src="../assets/contact.js?v=2026-12-18" defer></script>
 <script src="../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../assets/scrub.js?v=2026-09-27" defer></script>
-<script src="../assets/walk.js?v=2026-12-25" defer></script>
+<script src="../assets/walk.js?v=2026-12-26" defer></script>
 <script src="../assets/shuffle.js?v=2026-09-27" defer></script>
 <script src="../assets/book.js?v=2026-09-27" defer></script>
 <script src="../assets/lightwave.js?v=2026-09-27" defer></script>

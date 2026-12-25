@@ -59,10 +59,10 @@
   <link rel="manifest" href="/site.webmanifest?v=2">
 
   <!-- The hero's still. The two media queries mirror walk.css. -->
-  <link rel="preload" as="image" href="../images/walk/street-tall.webp" media="(max-width: 800px), (max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" as="image" href="../images/walk/street.webp" media="(min-width: 800.1px) and (min-aspect-ratio: 4001/5000)" fetchpriority="high">
+  <link rel="preload" as="image" href="../images/walk/orbit-tall.webp" media="(max-width: 800px), (max-aspect-ratio: 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="../images/walk/orbit.webp" media="(min-width: 800.1px) and (min-aspect-ratio: 4001/5000)" fetchpriority="high">
   <link rel="stylesheet" href="../assets/site.css?v=2026-12-18">
-  <link rel="stylesheet" href="../assets/walk.css?v=2026-12-25">
+  <link rel="stylesheet" href="../assets/walk.css?v=2026-12-26">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -436,7 +436,7 @@
 <main id="main">
 
   <!-- ================= HERO ================= -->
-  <!-- The walk: see assets/walk.js. Each <li> below is one shop on the street. -->
+  <!-- The walk: see assets/walk.js. Each <li> below is one screen on the station. -->
   <section class="dark walk" data-walk>
     <div class="wrap hero--matrix">
       <p class="tag tag--dark tag--h1">SEO та розробка сайтів</p>
@@ -458,12 +458,12 @@
       <div class="walk-still"></div>
       <canvas aria-hidden="true"></canvas>
       <div class="walk-shade"></div>
-      <div class="wrap walk-hint"><span aria-hidden="true">Гортайте, щоб пройтися вулицею моїх клієнтів</span><a href="#services">Пропустити прогулянку</a></div>
+      <div class="wrap walk-hint"><span aria-hidden="true">Гортайте, щоб влетіти на станцію моїх клієнтів</span><a href="#services">Пропустити політ</a></div>
       <div class="walk-bar" aria-hidden="true"><i></i></div>
 
     <ul class="wrap walk-stops" aria-label="Вибрані клієнти">
-      <li data-img="../images/work/permanent-guru.webp" data-sign="PERMANENT GURU" data-mark="PG">
-        <p class="num mono">Заклад 1 із 8</p>
+      <li data-img="../images/work/permanent-guru.webp">
+        <p class="num mono">Екран 1 із 8</p>
         <a class="d" href="../uk/roboty/permanent-guru/">Permanent Guru</a>
         <p class="sub">Перманентний макіяж і нігті, Познань, Польща</p>
         <div class="row">
@@ -471,8 +471,8 @@
           <a class="url" href="https://permanentguru.com" target="_blank" rel="noopener">permanentguru.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (відкриє сайт у новій вкладці)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/massage4you.webp" data-sign="MASSAGE4YOU" data-mark="M4Y">
-        <p class="num mono">Заклад 2 із 8</p>
+      <li data-img="../images/work/massage4you.webp">
+        <p class="num mono">Екран 2 із 8</p>
         <a class="d" href="../uk/roboty/massage4you/">Massage4You</a>
         <p class="sub">Масаж і wellness, Єжице, Познань, Польща</p>
         <div class="row">
@@ -480,8 +480,8 @@
           <a class="url" href="https://massage-4-you.com" target="_blank" rel="noopener">massage-4-you.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (відкриє сайт у новій вкладці)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/costas.webp" data-sign="COSTAS" data-mark="C">
-        <p class="num mono">Заклад 3 із 8</p>
+      <li data-img="../images/work/costas.webp">
+        <p class="num mono">Екран 3 із 8</p>
         <a class="d" href="../uk/roboty/costas/">COSTAS</a>
         <p class="sub">Салон краси й школа, Вільда, Познань, Польща</p>
         <div class="row">
@@ -489,8 +489,8 @@
           <a class="url" href="https://costas.pl" target="_blank" rel="noopener">costas.pl<span class="ext" aria-hidden="true">↗</span><span class="vh"> (відкриє сайт у новій вкладці)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/stin-tattoo.webp" data-sign="STIN TATTOO STUDIO" data-mark="ST">
-        <p class="num mono">Заклад 4 із 8</p>
+      <li data-img="../images/work/stin-tattoo.webp">
+        <p class="num mono">Екран 4 із 8</p>
         <a class="d" href="../uk/roboty/stin-tattoo-studio/">Stin Tattoo Studio</a>
         <p class="sub">Тату-студія, Мала Страна, Прага, Чехія</p>
         <div class="row">
@@ -498,8 +498,8 @@
           <a class="url" href="https://stintattoostudio.com" target="_blank" rel="noopener">stintattoostudio.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (відкриє сайт у новій вкладці)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/beauty-massage.webp" data-sign="BEAUTY MASSAGE" data-mark="BM">
-        <p class="num mono">Заклад 5 із 8</p>
+      <li data-img="../images/work/beauty-massage.webp">
+        <p class="num mono">Екран 5 із 8</p>
         <a class="d" href="../uk/roboty/beauty-massage/">Beauty Massage</a>
         <p class="sub">Масажний кабінет, Нусле, Прага 4, Чехія</p>
         <div class="row">
@@ -507,8 +507,8 @@
           <a class="url" href="https://beautymassage.cz" target="_blank" rel="noopener">beautymassage.cz<span class="ext" aria-hidden="true">↗</span><span class="vh"> (відкриє сайт у новій вкладці)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/migrona.webp" data-sign="MIGRONA OÜ" data-mark="M">
-        <p class="num mono">Заклад 6 із 8</p>
+      <li data-img="../images/work/migrona.webp">
+        <p class="num mono">Екран 6 із 8</p>
         <a class="d" href="../uk/roboty/migrona/">Migrona OÜ</a>
         <p class="sub">Міжнародні вантажні перевезення, Таллінн, Естонія</p>
         <div class="row">
@@ -516,16 +516,16 @@
           <a class="url" href="https://migronaou.com" target="_blank" rel="noopener">migronaou.com<span class="ext" aria-hidden="true">↗</span><span class="vh"> (відкриє сайт у новій вкладці)</span></a>
         </div>
       </li>
-      <li data-img="../images/work/kevuru-games.webp" data-sign="KEVURU GAMES" data-mark="KG">
-        <p class="num mono">Заклад 7 із 8</p>
+      <li data-img="../images/work/kevuru-games.webp">
+        <p class="num mono">Екран 7 із 8</p>
         <a class="d" href="../uk/roboty/kevuru-games/">Kevuru Games</a>
         <p class="sub">Game art і розробка, США / Польща</p>
         <div class="row">
           <a class="btn-ghost more" href="../uk/roboty/kevuru-games/" tabindex="-1" aria-hidden="true">Дивитися кейс</a>
         </div>
       </li>
-      <li data-img="../images/work/pasjonaci-rekrutacji.webp" data-sign="PASJONACI REKRUTACJI" data-mark="PR">
-        <p class="num mono">Заклад 8 із 8</p>
+      <li data-img="../images/work/pasjonaci-rekrutacji.webp">
+        <p class="num mono">Екран 8 із 8</p>
         <a class="d" href="https://pasjonacirekrutacji.pl/" target="_blank" rel="noopener">Pasjonaci Rekrutacji<span class="vh"> (відкриє сайт у новій вкладці)</span></a>
         <p class="sub">Рекрутингова агенція, Познань, Польща</p>
         <div class="row">
@@ -535,7 +535,7 @@
     </ul>
 
     <div class="walk-end" data-sign="ВАШ БІЗНЕС" data-query="ваша послуга Познань">
-      <p class="d">На цій вулиці є місце для вашого бізнесу.</p>
+      <p class="d">На цій станції є місце для вашого бізнесу.</p>
       <p>Почніть із безкоштовного SEO-аудиту й дізнайтеся, як вас знаходять сьогодні.</p>
       <div class="hero-ctas">
         <a href="../uk/audyt-seo/" class="btn">Замовити безкоштовний аудит</a>
@@ -954,7 +954,7 @@
 <script src="../assets/contact.js?v=2026-12-18" defer></script>
 <script src="../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../assets/scrub.js?v=2026-09-27" defer></script>
-<script src="../assets/walk.js?v=2026-12-25" defer></script>
+<script src="../assets/walk.js?v=2026-12-26" defer></script>
 <script src="../assets/shuffle.js?v=2026-09-27" defer></script>
 <script src="../assets/book.js?v=2026-09-27" defer></script>
 <script src="../assets/lightwave.js?v=2026-09-27" defer></script>
