@@ -55,7 +55,8 @@
     { side:  1, slot: 5, wall: '#3d5a47', trim: '#dfe6cf', roof: 'curve' },
     { side: -1, slot: 6, wall: '#7a4a58', trim: '#f0d3cc', roof: 'step' },
     { side: -1, slot: 7, wall: '#34507a', trim: '#d5e0f0', roof: 'tri' },
-    { side:  1, slot: 8, wall: '#5b4a78', trim: '#e2d8ee', roof: 'curve' }
+    { side:  1, slot: 8, wall: '#5b4a78', trim: '#e2d8ee', roof: 'curve' },
+    { side:  1, slot: 9, wall: '#2d5d8c', trim: '#dbe9f7', roof: 'step' }
   ];
   var FILLERS = [
     { wall: '#4d4a52', trim: '#a9a6ad', roof: 'flat' },
@@ -63,7 +64,7 @@
     { wall: '#3c4c58', trim: '#9db0ba', roof: 'step' },
     { wall: '#574247', trim: '#bfa3a0', roof: 'curve' }
   ];
-  var SLOTS = 10;
+  var SLOTS = 11;
   var END_Z = -SLOTS * UNIT;
   var LAST = stops.length + 1;       // time value of the empty shop
 
@@ -568,12 +569,12 @@
         quad({ o: [-9, -4, END_Z - 22], u: [24, 0, 0], v: [0, 38.4, 0], tex: texture(paintTownHall()), haze: 0.42, order: 0 });
         quad({ o: [-10, 8, END_Z - 23], u: [26, 0, 0], v: [0, 28, 0], tex: T.glow, glow: 1, haze: 0.3, tint: [0.22, 0.17, 0.12], order: 0 });
         var lamp = texture(paintLamp()), garland = texture(paintGarland());
-        [[1, -3.5], [1, -17.5], [-1, -31.5], [1, -45.5], [-1, -59.5], [1, -66], [-1, -66]].forEach(function (l) {
+        [[1, -3.5], [1, -17.5], [-1, -31.5], [1, -45.5], [-1, -59.5], [1, -73], [-1, -73]].forEach(function (l) {
           var x = l[0] * 3.95, z = l[1];
           quad({ at: [x, 0, z], size: [1.05, 4.2], tex: lamp, order: -1 });
           quad({ at: [x, 1.15, z], size: [4.8, 4.8], tex: T.glow, glow: 1, tint: [0.75, 0.48, 0.2], order: -2 });
         });
-        [-6, -15, -30, -44, -58].forEach(function (z, i) {
+        [-6, -15, -30, -44, -58, -68].forEach(function (z, i) {
           quad({ o: [-HALF, 5.3 + (i % 2) * 0.4, z], u: [2 * HALF, 0, 0], v: [0, 1.56, 0], tex: garland, order: -1 });
         });
       });

@@ -332,7 +332,7 @@ shop is empty and carries the visitor's name. `assets/walk.js` draws it,
   stays and the captions become a plain list of clients.
 
 **To add a client:** add an `<li data-img data-sign data-mark>` to `.walk-stops`
-on all four home pages, change the "1 of 7" counts, and add a row to `HOUSES`
+on all four home pages, change the "1 of 8" counts, and add a row to `HOUSES`
 in `walk.js` (side, slot, colours, roof). If the opening view changes, take new
 stills of the first frame, or the picture will jump when the street wakes up.
 
