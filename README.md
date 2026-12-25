@@ -307,10 +307,20 @@ Apps Script cannot answer a CORS preflight. Sending the body as a plain string
 makes it a "simple" request, which skips the preflight entirely. Do not add a
 `Content-Type: application/json` header to that fetch - it will start failing.
 
-## Insights (`/insights/`)
+## Insights (`/insights/` and the three blogs)
 
-The blog section, using the space hero. Currently an honest empty state with the
-planned article queue rather than filler posts.
+The hero is a map of Europe with Santa flying over it (`assets/europe.js`,
+`assets/europe.css`, `images/europe/`). EU members are blue. Gold marks the ten
+countries on their way in: the nine official candidates plus Kosovo, which has
+applied (European Commission enlargement package, November 2026).
+
+- Borders are Natural Earth 1:10m (public domain), from its Ukrainian edition,
+  so Crimea is part of Ukraine. The default edition draws it as Russian: do not
+  swap it in. Kosovo comes from the default edition.
+- When a country joins, move its `<path>` in `map.svg` to the blue group and
+  change the counts and the image description on all four pages.
+- After the holidays, remove the `europe-santa` image and the `europe.js` script
+  tag from the four pages. The map stays.
 
 **To publish the first article:** delete the `.empty-state` block in
 `insights/index.html` and uncomment the article grid below it. Each article is
@@ -341,6 +351,16 @@ pages and change the "1 of 8" counts. The street grows by itself. From the ninth
 client on, house fronts repeat until `HOUSES` in `walk.js` gets a new one.
 `snow-tall.webp` is a capture of the first frame on a phone. If the opening view
 changes, take a new one, or the picture will jump when the walk wakes up.
+
+The shop windows are lit in neutral white, like studio spotlights. The colour is
+in the pictures themselves; `walk.js` adds two soft lights per window.
+
+## Service heroes - fireworks
+
+`assets/fireworks.js` puts fireworks behind the text of any hero marked
+`data-fireworks`: all service pages, the services overview and the free audit
+page, in every language. It starts after the page has loaded and rests 40
+seconds after the last input. To end the show, remove the script tag.
 
 ## Section 05 - the eight steps shuffle and deal
 
