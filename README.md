@@ -316,27 +316,31 @@ planned article queue rather than filler posts.
 `insights/index.html` and uncomment the article grid below it. Each article is
 its own folder, e.g. `insights/why-one-page-per-treatment/index.html`.
 
-## Hero - the flight
+## Hero - the walk
 
-The four home pages open on Europe at night, seen from orbit. Scrolling flies
-into a space station where every screen is a real client's real website, and the
-last one, in front of the window over Poland, carries the visitor's name.
+The four home pages open on a snowy old-town street at dusk. Scrolling walks
+down it: each shop is a real client with their real website in the display
+window, and the last shop, on a small square, carries the visitor's name.
 `assets/walk.js` draws it, `assets/walk.css` lays it out, and the pattern comes
 from the MIT-licensed [walk-in skill](https://github.com/Motionsites-AI/walk-in-skill).
 
-- **Four pictures, no library.** `images/walk/` holds the orbit, the docking
-  port, one corridor module and the window. They were made with Nano Banana 2.
-  `walk.js` projects each one onto simple 3D walls with WebGL2, so the camera
-  moves through them with real perspective. The corridor repeats per client.
+- **Six pictures, no library.** `images/walk/` holds the opening view
+  (`snow.webp`), four pictures with two house fronts each (`shops-1` to
+  `shops-4`) and the last square. They were made with Nano Banana 2.
+  `ground.webp` is the opening's snow laid flat. `walk.js` builds a 3D street
+  from them with WebGL2 and stands the screenshots behind the shop windows.
 - **Nothing runs or downloads until the visitor scrolls, taps, types or moves
-  the pointer.** Until then the page shows `orbit.webp` (or `orbit-tall.webp`).
+  the pointer.** Until then the page shows `snow.webp` (or `snow-tall.webp`).
+- **Falling snow** stops 18 seconds after the last interaction, and all drawing
+  stops with it.
 - **Reduced motion, no WebGL2, no scripts, or a phone held sideways:** the still
   stays and the captions become a plain list of clients.
 
 **To add a client:** add an `<li data-img>` to `.walk-stops` on all four home
-pages and change the "1 of 8" counts. The station grows by one module by itself.
-`orbit-tall.webp` is a capture of the first frame on a phone. If `approach()`
-changes, take a new one, or the picture will jump when the flight wakes up.
+pages and change the "1 of 8" counts. The street grows by itself. From the ninth
+client on, house fronts repeat until `HOUSES` in `walk.js` gets a new one.
+`snow-tall.webp` is a capture of the first frame on a phone. If the opening view
+changes, take a new one, or the picture will jump when the walk wakes up.
 
 ## Section 05 - the eight steps shuffle and deal
 

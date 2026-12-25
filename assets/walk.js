@@ -1,33 +1,38 @@
 /* =========================================================================
-   imarket2web - the flight (home page hero)
+   imarket2web - the walk (home page hero)
    =========================================================================
 
-   Scrolling flies the visitor from orbit over Europe into a space station.
-   Every screen on its walls is a real client's real website, and the last
-   one, in front of the big window over Poland, carries the visitor's name.
-   The idea follows the "walk-in" pattern from
-   github.com/Motionsites-AI/walk-in-skill (MIT): scroll sets one time value,
-   and the camera, the lights and the captions all read it, so scrolling up
-   plays everything backwards for free.
+   Scrolling walks the visitor down a snowy old-town street at dusk. Every shop
+   on it is a real client, with their real website in the display window, and
+   the last shop, on a small square, carries the visitor's name. The idea
+   follows the "walk-in" pattern from github.com/Motionsites-AI/walk-in-skill
+   (MIT): scroll sets one time value, and the camera, the lights and the
+   captions all read it, so scrolling up plays everything backwards for free.
 
-   How four pictures become a place: each picture is projected back out of the
-   point it was "taken" from, onto simple walls (a tube with a doorway, a ring,
-   a room). Standing at that point you see the picture itself; moving away
-   from it you get true perspective. The corridor is one picture, repeated
-   once per client. The screens are the pages' own screenshots, untouched.
+   How photographs become a street:
+     - The opening and the last square are single pictures, projected back out
+       of the point they were "taken" from, onto simple walls and a floor.
+       Standing at that point you see the picture itself; moving away from it
+       you get true perspective.
+     - The shops are flat pictures of house fronts, two to a picture, stood up
+       along both sides of the street. Their windows are cut out, and the
+       clients' own screenshots stand behind the glass, untouched.
+     - The ground is the opening picture's snow, laid flat and repeated.
 
    Cost, which matters because this page has to rank:
      - Nothing here runs or downloads until the visitor scrolls, taps, types
        or moves the pointer. Before that they see a still of the first frame.
-     - Frames are drawn only while something changes. Standing still is free.
+     - Snow falls while the visitor is active, then thins out and stops, and
+       with it all drawing.
      - No library.
 
    The still stays, and the captions become a plain list of clients, when the
    visitor asks for reduced motion, has no WebGL2, has scripts off, or holds a
    phone sideways (under 520px there is no room for the captions).
 
-   Content comes from the HTML: each <li data-img> in .walk-stops is one
-   screen, in order, left and right in turn. To add a client, add an <li>.
+   Content comes from the HTML: each <li data-img> in .walk-stops is one shop,
+   in order, left and right in turn. To add a client, add an <li>; the first
+   eight have a front of their own in HOUSES, after that the fronts repeat.
    ========================================================================= */
 
 (function () {
@@ -45,67 +50,74 @@
   var bar = root.querySelector('.walk-bar i');
   var IMAGES = new URL('../images/walk/', document.currentScript.src).href;
 
-  /* ---- The station, in metres ------------------------------------------- */
+  /* ---- The street, in metres -------------------------------------------- */
 
   var F = 2 / 3;              // every picture: focal length / picture width
   var RATIO = 16 / 9;
-  var HALF = 2.13;            // half the corridor's width
-  var DOOR = 9.33;            // corridor picture: distance to its doorway
-  var NEAR = 2.84;            // ... and to where its walls leave the frame
-  var UNIT = DOOR - NEAR;     // length of one module
-  var SCREEN = { w: 3.1, h: 1.6, y: 0.24, at: 2.44 };   // at: metres into the module
-  var MODULES = stops.length + 1;                       // the first one is the way in
-  var END_Z = -MODULES * UNIT;
-  var ROOM = 8.46;            // window picture: distance to the window
-  var PORT = 7.9;             // docking port picture: distance to the ring
-  var PORT_Z = 9;             // where that picture was taken from
-  var ENTER = 0.7;            // time value at which the approach hands over
+  var EYE = 1.55;
+  var HALF = 7.5;             // half the street's width
+  var UNIT = 6.4;             // width of one house
+  var FIRST = 16.7;           // where the opening picture's first house ends
+  // horizon: part of the picture's height. far: distance of its far end
+  var OPEN = { horizon: 0.713, far: 70 };
+  var SQUARE = { horizon: 0.64, far: 9.65 };
   var LAST = stops.length + 1;
 
+  // House fronts, in thousandths of the picture's width. x: left and right edge.
+  // base: where the wall meets the snow. win, sign: left, top, right, bottom.
+  // upper: the band of wall above the shop, used again for the next floor.
+  var PX = 1000, PY = 558;
+  var HOUSES = [
+    { pic: 1, x: [57, 502], base: 496, win: [121, 316, 370, 440], sign: [116, 231, 459, 264], upper: 198 },
+    { pic: 1, x: [505, 982], base: 497, win: [657, 316, 916, 440], sign: [560, 231, 922, 264], upper: 198 },
+    { pic: 2, x: [36, 500], base: 522, win: [112, 329, 316, 471], sign: [104, 277, 428, 313], upper: 205 },
+    { pic: 2, x: [507, 950], base: 522, win: [578, 329, 797, 471], sign: [545, 274, 935, 316], upper: 207 },
+    { pic: 3, x: [46, 505], base: 512, win: [105, 282, 341, 465], sign: [104, 222, 442, 254], upper: 178 },
+    { pic: 3, x: [515, 940], base: 515, win: [705, 331, 892, 466], sign: [600, 206, 903, 247], upper: 165, dark: 1 },
+    { pic: 4, x: [0, 500], base: 503, win: [95, 275, 340, 446], sign: [62, 200, 480, 245], upper: 155 },
+    { pic: 4, x: [507, 990], base: 503, win: [580, 278, 820, 446], sign: [545, 200, 960, 245], upper: 155 }
+  ];
+  var NARROW = { pic: 3, x: [335, 505], base: 512, upper: 178 };   // fills the half-house gaps
+  var END_Z = -(FIRST + (Math.ceil(stops.length / 2) + 0.5) * UNIT);
+
   function sideOf(i) { return i % 2 ? 1 : -1; }
-  function screenZ(i) { return -(i + 1) * UNIT - SCREEN.at; }
+  // The right side starts half a house later, so the shops take turns
+  function houseZ(i) { return -(FIRST + (Math.floor(i / 2) + (i % 2 ? 1 : 0.5)) * UNIT); }
+  // The middle of a shop's window, measured along the street from the house's middle
+  function windowAt(h, side) {
+    return ((h.win[0] + h.win[2]) - (h.x[0] + h.x[1])) / 2 / (h.x[1] - h.x[0]) * UNIT * side;
+  }
 
   /* ---- Small maths ------------------------------------------------------ */
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function mix(a, b, k) { return a + (b - a) * k; }
   function smooth(k) { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }
-  function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
-  function cross(a, b) {
-    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  }
-  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 
-  /* ---- Camera: one key per time value ----------------------------------- */
+  /* ---- Camera: one key per time value -----------------------------------
+     It stays level, like an architect's camera: instead of tilting, "rise"
+     slides the picture up or down, so house walls stay upright.            */
 
-  function lookKey(x, y, z, tx, ty, tz) {
-    var dx = tx - x, dz = z - tz;
-    return { x: x, y: y, z: z, yaw: Math.atan2(dx, dz), pitch: Math.atan2(ty - y, Math.hypot(dx, dz)) };
-  }
+  function riseFor(horizon) { return (horizon - 0.5) / F / RATIO; }
   function buildKeys(portrait) {
-    var keys = [{ x: 0, y: 0, z: PORT_Z, yaw: 0, pitch: 0 }];
+    var keys = [{ x: 0, z: 0, yaw: 0, rise: riseFor(OPEN.horizon) }];
     for (var i = 0; i < stops.length; i++) {
-      var s = sideOf(i), z = screenZ(i);
-      keys.push(portrait
-        ? lookKey(-s * 1.35, 0.1, z + 2.7, s * HALF, -0.6, z + 0.02)
-        : lookKey(-s * 1.0, 0.05, z + 2.75, s * HALF, -0.18, z - (s < 0 ? -0.35 : 0.5)));
+      var s = sideOf(i), z = houseZ(i), mid = windowAt(HOUSES[i % HOUSES.length], s);
+      var x = s * (portrait ? 0.4 : 0.2), cz = z + mid + (portrait ? 2.2 : 2.6), tz = z + mid * (portrait ? 1 : 0.6);
+      keys.push({ x: x, z: cz, yaw: Math.atan2(s * HALF - x, cz - tz), rise: portrait ? -0.13 : -0.03 });
     }
-    keys.push({ x: 0, y: 0, z: END_Z - (portrait ? 1.6 : 0.4), yaw: 0, pitch: portrait ? -0.09 : -0.05 });
+    keys.push({ x: 0, z: END_Z + (portrait ? 0 : 1.6), yaw: 0, rise: riseFor(SQUARE.horizon) - (portrait ? 0.24 : 0.13) });
     return keys;
   }
   function cameraAt(keys, t) {
-    var i, k;
-    if (t < 1) { i = 0; k = clamp((t - ENTER) / (1 - ENTER), 0, 1); k = mix(k, smooth(k), 0.6); }
-    else {
-      i = Math.min(Math.floor(t), keys.length - 2);
-      // Mostly eased, a little linear: the flight slows at a screen, never stalls.
-      k = t - i; k = mix(k, smooth(k), 0.8);
-    }
-    var a = keys[i], b = keys[i + 1];
-    // Look ahead down the corridor in between two screens
-    var turn = i ? 1 - 0.75 * Math.sin(Math.PI * k) : 1;
-    var yaw = i ? mix(a.yaw, b.yaw, k) * turn : b.yaw * smooth((k - 0.45) / 0.55);
-    return { x: mix(a.x, b.x, i ? k : smooth((k - 0.6) / 0.4)), y: mix(a.y, b.y, k), z: mix(a.z, b.z, k), yaw: yaw, pitch: mix(a.pitch, b.pitch, k) };
+    var i = Math.min(Math.floor(t), keys.length - 2), k = t - i;
+    // Mostly eased, a little linear: the walk slows at a shop, never stalls.
+    k = mix(k, smooth(k), i ? 0.8 : 0.35);
+    var a = keys[i], b = keys[i + 1], yaw;
+    if (!i) yaw = b.yaw * smooth((k - 0.5) / 0.5);
+    else if (i === keys.length - 2) yaw = a.yaw * (1 - smooth(k * 1.5));
+    else yaw = mix(a.yaw, b.yaw, k) * (1 - 0.75 * Math.sin(Math.PI * k));   // look down the street between two shops
+    return { x: mix(a.x, b.x, i ? k : smooth((k - 0.5) / 0.5)), z: mix(a.z, b.z, k), yaw: yaw, rise: mix(a.rise, b.rise, smooth(k)) };
   }
 
   /* ---- Painting ---------------------------------------------------------- */
@@ -119,19 +131,46 @@
     do { g.font = weight + ' ' + size + 'px Jura, sans-serif'; size -= 2; }
     while (g.measureText(text).width > max && size > 14);
   }
-  // The visitor's own screen: their name over a search box
-  function paintYours() {
-    var c = sheet(1200, 440), g = c.getContext('2d');
-    g.fillStyle = 'rgba(8,16,34,.62)'; g.strokeStyle = 'rgba(120,190,255,.9)'; g.lineWidth = 4;
-    g.beginPath(); g.roundRect(4, 4, 1192, 432, 30); g.fill(); g.stroke();
+  // Gilded letters for a sign board; dark ones where the board is white
+  function paintSign(text, ratio, dark) {
+    var c = sheet(1024, Math.round(1024 / ratio)), g = c.getContext('2d'), h = c.height;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    fitText(g, payoff.getAttribute('data-sign'), 1060, 124, 700);
-    g.shadowColor = 'rgba(80,170,255,.95)'; g.shadowBlur = 34;
-    g.fillStyle = '#fff'; g.fillText(payoff.getAttribute('data-sign'), 600, 146);
-    g.shadowBlur = 0; g.beginPath(); g.roundRect(170, 262, 860, 112, 56); g.fill();
-    g.strokeStyle = '#1668D8'; g.lineWidth = 9; g.beginPath(); g.arc(240, 314, 19, 0, 7); g.moveTo(254, 328); g.lineTo(270, 344); g.stroke();
-    g.fillStyle = '#17171A'; g.textAlign = 'left';
-    var q = payoff.getAttribute('data-query'); fitText(g, q, 690, 50, 600); g.fillText(q, 304, 322);
+    fitText(g, text, 940, Math.round(h * 0.74), 700);
+    g.shadowColor = dark ? 'transparent' : 'rgba(0,0,0,.55)'; g.shadowOffsetY = 4; g.shadowBlur = 5;
+    g.fillStyle = dark ? '#1c2230' : '#f7dfae'; g.fillText(text, 512, h * 0.54);
+    return c;
+  }
+  // The last shop's two windows: a search on the left, what is searched for on the right
+  function paintSearch() {
+    var c = sheet(400, 500), g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(50, 100, 300, 300, 36); g.fill();
+    g.strokeStyle = '#1668D8'; g.lineWidth = 26; g.lineCap = 'round';
+    g.beginPath(); g.arc(184, 232, 66, 0, 7); g.moveTo(234, 282); g.lineTo(284, 334); g.stroke();
+    return c;
+  }
+  function paintQuery() {
+    var c = sheet(400, 500), g = c.getContext('2d'), words = payoff.getAttribute('data-query').split(' '), size = 68, longest;
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(24, 60, 352, 380, 36); g.fill();
+    g.fillStyle = '#17171A'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    do {
+      size -= 2; g.font = '700 ' + size + 'px Jura, sans-serif';
+      longest = Math.max.apply(null, words.map(function (w) { return g.measureText(w).width; }));
+    } while (longest > 310);
+    words.forEach(function (w, i) { g.fillText(w, 200, 254 + (i - (words.length - 1) / 2) * 82); });
+    return c;
+  }
+  function paintGarland() {
+    var c = sheet(1024, 160), g = c.getContext('2d');
+    function y(x) { var k = x / 512 - 1; return 128 - 112 * k * k; }
+    g.strokeStyle = '#090a10'; g.lineWidth = 3; g.beginPath();
+    for (var x = 0; x <= 1024; x += 8) g.lineTo(x, y(x));
+    g.stroke();
+    for (x = 32; x < 1024; x += 64) {
+      var b = y(x) + 10, gr = g.createRadialGradient(x, b, 0, x, b, 22);
+      gr.addColorStop(0, 'rgba(255,240,205,1)'); gr.addColorStop(0.25, 'rgba(255,205,120,.95)');
+      gr.addColorStop(0.4, 'rgba(255,170,80,.28)'); gr.addColorStop(1, 'rgba(255,150,60,0)');
+      g.fillStyle = gr; g.fillRect(x - 22, b - 22, 44, 44);
+    }
     return c;
   }
   function paintGlow() {
@@ -140,88 +179,59 @@
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
     return c;
   }
-  // The light a page throws on the room is the average colour of that page
-  function averageOf(img) {
-    var c = sheet(1, 1), g = c.getContext('2d');
-    g.drawImage(img, 0, 0, 1, 1);
-    var d = g.getImageData(0, 0, 1, 1).data;
-    return [d[0] / 255, d[1] / 255, d[2] / 255];
-  }
+  /* ---- Walls and floor for a picture, in the space of its camera ---------- */
 
-  /* ---- Walls: lists of triangles, in the space of the picture's camera ---- */
-
-  function strip(out, a, b, c, d) { out.push.apply(out, [].concat(a, b, c, c, b, d)); }
-  function tube(out, ring, from, to) {
-    ring.forEach(function (p, i) {
-      var q = ring[(i + 1) % ring.length];
-      strip(out, [p[0], p[1], -from], [q[0], q[1], -from], [p[0], p[1], -to], [q[0], q[1], -to]);
-    });
-  }
-  function octagon(l, r, b, t, cut) {
-    return [[l + cut, b], [r - cut, b], [r, b + cut], [r, t - cut], [r - cut, t], [l + cut, t], [l, t - cut], [l, b + cut]];
-  }
-  function corridorWalls() {
-    // Measured off the picture: the doorway's outer edge, then its opening
-    var out = [], m = HALF / 213;
-    var wall = [[-185, -240], [185, -240], [213, -205], [213, 172], [180, 240], [-180, 240], [-213, 172], [-213, -205]];
-    var hole = [[-122, -193], [122, -193], [173, -142], [173, 142], [122, 194], [-122, 194], [-173, 142], [-173, -142]];
-    wall = wall.map(function (p) { return [p[0] * m, p[1] * m]; });
-    hole = hole.map(function (p) { return [p[0] * m, p[1] * m]; });
-    tube(out, wall, NEAR, DOOR);
-    wall.forEach(function (p, i) {
-      var j = (i + 1) % 8;
-      strip(out, [p[0], p[1], -DOOR], [wall[j][0], wall[j][1], -DOOR], [hole[i][0], hole[i][1], -DOOR], [hole[j][0], hole[j][1], -DOOR]);
-    });
+  function strip(out, a, b, c, d) { out.push.apply(out, [].concat(a, b, c, c, b, d)); return out; }
+  function sides(from, to) {
+    var out = [];
+    [-HALF, HALF].forEach(function (x) { strip(out, [x, -EYE, -from], [x, -EYE, -to], [x, 45, -from], [x, 45, -to]); });
     return out;
   }
-  function roomWalls() {
-    var out = [], b = -2.5, t = 3.25;
-    tube(out, [[-3, b], [3, b], [3, t], [-3, t]], 0.05, ROOM);
-    strip(out, [-3, b, -ROOM], [3, b, -ROOM], [-3, t, -ROOM], [3, t, -ROOM]);
-    return out;
+  function floor(from, to, half) {
+    return strip([], [-half, -EYE, -from], [half, -EYE, -from], [-half, -EYE, -to], [half, -EYE, -to]);
   }
-  function portWalls() {
-    // [radius in the picture (part of its width), distance]: a stepped ring with
-    // a hole in the middle, then the rest of the station and the sky behind it
-    var steps = [[0.152, PORT + 1.05], [0.196, PORT + 0.6], [0.236, PORT + 0.1], [0.3, PORT], [0.41, PORT + 0.2], [0.44, PORT + 1.6], [0.6, PORT + 3.2]];
-    var out = [], N = 64;
-    for (var s = 0; s + 1 < steps.length; s++) for (var i = 0; i < N; i++) {
-      var p = [];
-      [s, s + 1].forEach(function (q) {
-        [i, i + 1].forEach(function (n) {
-          var a = n / N * Math.PI * 2, d = steps[q][1], r = steps[q][0] / F * d;
-          p.push([Math.cos(a) * r, Math.sin(a) * r, -d]);
-        });
-      });
-      strip(out, p[0], p[1], p[2], p[3]);
-    }
-    return out;
+  function ahead(d, half) {
+    return strip([], [-half, -EYE, -d], [half, -EYE, -d], [-half, 60, -d], [half, 60, -d]);
   }
 
   /* ---- WebGL ------------------------------------------------------------- */
 
-  // Walls: the picture's colour for a point is wherever its camera saw it.
-  // Where a wall runs out of the frame, the picture is folded back along it.
-  var WALL_VS = '#version 300 es\nin vec3 a;uniform mat4 vp;uniform vec3 at;out vec3 q,w;void main(){q=a;w=a+at;gl_Position=vp*vec4(w,1.);}';
-  var WALL_FS = '#version 300 es\nprecision highp float;in vec3 q,w;uniform sampler2D s;uniform vec3 cam,tint;uniform float f,dim,a;out vec4 c;' +
-    'void main(){float d=-q.z,m=max(abs(q.x)*f/.499,abs(q.y)*f*1.7778/.497);if(d<m)d=2.*m-d;' +
-    'vec2 t=vec2(.5+f*q.x/d,.5-f*1.7778*q.y/d);vec3 p=texture(s,t).rgb*tint;' +
-    'float z=exp(-distance(w,cam)*dim);c=vec4(mix(vec3(.012,.03,.07),p,z),1.)*a;}';
+  var DUSK = 'vec3(.17,.27,.47)';
+  var FOG = 'float z=exp(-max(distance(w,cam)-9.,0.)*.011);';
 
-  var QUAD_VS = '#version 300 es\nin vec3 a;uniform mat4 vp;uniform vec3 o,u,v;uniform vec4 uvr;out vec2 t,e;out vec3 w;' +
-    'void main(){w=o+u*a.x+v*a.y;e=a.xy;t=vec2(mix(uvr.x,uvr.z,a.x),mix(uvr.w,uvr.y,a.y));gl_Position=vp*vec4(w,1.);}';
-  var QUAD_FS = '#version 300 es\nprecision highp float;in vec2 t,e;in vec3 w;uniform sampler2D s;uniform vec3 cam,tint;uniform vec2 size;' +
-    'uniform float kind,dim;out vec4 c;void main(){vec4 p=texture(s,t);float z=exp(-distance(w,cam)*dim);' +
-    // 1: light (added). 2: a client screen, with round corners and a thin lit edge. 0: as painted
-    'if(kind>1.5){vec2 h=size*.5,q=abs(e*size-h)-h+.05;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.05;float n=fwidth(d);' +
-    'float in_=1.-smoothstep(-n,0.,d);float line=smoothstep(-.02-n,-.02,d);' +
-    'c=vec4(mix(p.rgb*tint,vec3(.35,.68,1.)*(.25+tint*.75),line)*z,1.)*in_;return;}' +
-    'if(kind>.5){c=vec4(p.rgb*tint*p.a*z,0.);return;}c=p*vec4(tint,1.)*tint.x;}';
+  // A picture's colour for a point is wherever its camera saw it. Where the
+  // floor or a side wall runs out of the frame, the picture is folded back
+  // along it (ahead = 0). A wall straight ahead is mirrored; ahead = 2 also
+  // fades its top into the sky, and its dark outer houses until you are near (edge).
+  var WALL_VS = '#version 300 es\nin vec3 a;uniform mat4 vp;uniform vec3 at;out vec3 q;void main(){q=a;gl_Position=vp*vec4(a+at,1.);}';
+  var WALL_FS = '#version 300 es\nprecision highp float;in vec3 q;uniform sampler2D s;uniform float f,cy,ahead,a,edge,soft;out vec4 c;' +
+    'void main(){float d=-q.z,m=max(abs(q.x)*f/.499,-q.y*f*1.7778/(.998-cy));if(ahead<.5&&d<m)d=2.*m-d;' +
+    'vec2 t=vec2(.5+f*q.x/d,cy-f*1.7778*q.y/d);float k=a*(ahead>1.5?smoothstep(0.,.09,t.y)*mix(smoothstep(.36,.26,abs(t.x-.5)),1.,edge):1.);' +
+    'k*=smoothstep(soft-.01,soft*1.8,-q.z);t.x=1.-abs(1.-abs(t.x));c=vec4(texture(s,abs(t)).rgb,1.)*k;}';
 
-  // A flat picture, placed on the stage like CSS would place it
-  var FLAT_VS = '#version 300 es\nin vec3 a;uniform vec4 box;out vec2 t;void main(){t=vec2(a.x,1.-a.y);gl_Position=vec4(mix(box.xy,box.zw,a.xy),0.,1.);}';
-  var FLAT_FS = '#version 300 es\nprecision highp float;in vec2 t;uniform sampler2D s;uniform float a,top;out vec4 c;' +
-    'void main(){float k=a*mix(1.,smoothstep(0.,.22,t.y),top);c=vec4(texture(s,t).rgb*k,k);}';
+  var QUAD_VS = '#version 300 es\nin vec3 a;uniform mat4 vp;uniform vec3 o,u,v;uniform vec4 uvr;out vec2 t;out vec3 w;' +
+    'void main(){w=o+u*a.x+v*a.y;t=vec2(mix(uvr.x,uvr.z,a.x),mix(uvr.w,uvr.y,a.y));gl_Position=vp*vec4(w,1.);}';
+  // kind 0: a solid surface, with an optional hole for the window. 1: light (added). 2: lettering
+  var QUAD_FS = '#version 300 es\nprecision highp float;in vec2 t;in vec3 w;uniform sampler2D s;uniform vec3 cam,tint;uniform vec4 hole;' +
+    'uniform float kind;out vec4 c;void main(){vec4 p=texture(s,t);' + FOG +
+    'if(kind>1.5){c=p*vec4(tint,1.)*z;return;}if(kind>.5){c=vec4(p.rgb*tint*p.a*z,0.);return;}' +
+    'if(t.x>hole.x&&t.x<hole.z&&t.y>hole.y&&t.y<hole.w)discard;c=vec4(mix(' + DUSK + ',p.rgb*tint,z),1.);}';
+
+  var GROUND_FS = '#version 300 es\nprecision highp float;in vec2 t;in vec3 w;uniform sampler2D s;uniform vec3 cam;out vec4 c;' +
+    'void main(){' + FOG + 'float k=abs(mod(-w.z/4.6,2.)-1.);vec3 p=texture(s,vec2(w.x/15.+.5,k)).rgb;' +
+    'p*=.97+.10*sin(w.z*.71+w.x*.9)*sin(w.z*.23-w.x*.4);c=vec4(mix(' + DUSK + ',p,z),1.);}';
+
+  var SKY_VS = '#version 300 es\nin vec3 a;out vec2 n;void main(){n=a.xy*2.-1.;gl_Position=vec4(n,1.,1.);}';
+  var SKY_FS = '#version 300 es\nprecision highp float;in vec2 n;uniform float ky,up;out vec4 c;' +
+    'void main(){float e=n.y*ky+up;c=vec4(mix(vec3(.33,.51,.77),vec3(.10,.33,.68),smoothstep(-.05,.75,e)),1.);}';
+
+  // Snow: a box of flakes that travels with the camera and wraps around it
+  var SNOW_VS = '#version 300 es\nin vec3 a;uniform mat4 vp;uniform vec3 cam;uniform float time,px;out float k;' +
+    'void main(){vec3 b=vec3(18.,11.,18.),v=vec3(.35*sin(time*.4+a.z*9.)+.25*sin(time*(.8+a.y)+a.x*40.),-(.95+.55*a.x)*time,.2*time);' +
+    'vec3 p=mod(a*b+v-cam,b)-b*.5;gl_Position=vp*vec4(p+cam,1.);float d=length(p);' +
+    'gl_PointSize=clamp(px*(.016+.018*a.y)/max(gl_Position.w,.1),1.2,px*.02);k=smoothstep(.7,2.2,d)*(1.-smoothstep(6.,9.,d));}';
+  var SNOW_FS = '#version 300 es\nprecision mediump float;in float k;uniform float a;out vec4 c;' +
+    'void main(){float r=length(gl_PointCoord-.5)*2.;c=vec4(.93,.96,1.,1.)*(1.-smoothstep(.25,1.,r))*k*a*.85;}';
 
   function start() {
     var gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -265,30 +275,42 @@
       return img.decode().then(function () { return img; });
     }
 
-    var WALL, QUAD, FLAT, M = {}, T = {}, screens = [], keys, portrait = null;
+    var P = {}, M = {}, T = {}, shops = [], keys, portrait = null, FLAKES = 900;
+
+    function need(name) {
+      return load(IMAGES + name + '.webp').then(function (img) { T[name] = texture(img); kick(); });
+    }
 
     function build() {
-      WALL = program(WALL_VS, WALL_FS); QUAD = program(QUAD_VS, QUAD_FS); FLAT = program(FLAT_VS, FLAT_FS);
-      M.corridor = mesh(corridorWalls()); M.room = mesh(roomWalls()); M.port = mesh(portWalls());
+      P.wall = program(WALL_VS, WALL_FS); P.quad = program(QUAD_VS, QUAD_FS); P.ground = program(QUAD_VS, GROUND_FS);
+      P.sky = program(SKY_VS, SKY_FS); P.snow = program(SNOW_VS, SNOW_FS);
+      M.near = mesh(sides(0.05, FIRST)); M.sides = mesh(sides(FIRST, OPEN.far));
+      M.floor = mesh(floor(0.05, OPEN.far, HALF)); M.far = mesh(ahead(OPEN.far, 60));
+      M.yard = mesh(floor(3.4, SQUARE.far, HALF)); M.square = mesh(ahead(SQUARE.far, HALF));
       M.quad = mesh([0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0]);
-      T.glow = texture(paintGlow());
-      stops.forEach(function (li, i) {
-        screens.push({ side: sideOf(i), z: screenZ(i), tex: T.glow, uv: [0.5, 0.5, 0.5, 0.5], light: [0.5, 0.6, 0.8] });
-      });
+      var seeds = [];
+      for (var i = 0; i < FLAKES * 3; i++) seeds.push(Math.random());
+      M.snow = mesh(seeds);
+      T.glow = texture(paintGlow()); T.garland = texture(paintGarland());
+
       var font = document.fonts ? document.fonts.load('700 40px Jura', 'AaŻЯї').catch(function () {}) : Promise.resolve();
-      return Promise.all(['orbit', 'port', 'corridor', 'window'].map(function (n) {
-        return load(IMAGES + n + '.webp').then(function (img) { T[n] = texture(img); });
-      }).concat(font)).then(function () {
-        T.yours = texture(paintYours());
-        // The screenshots arrive in order, behind the approach
+      return Promise.all([need('snow'), need('ground'), need('shops-1'), font]).then(function () {
+        shops = stops.map(function (li, i) {
+          var h = HOUSES[i % HOUSES.length], name = li.querySelector('.d').firstChild.textContent.trim().toUpperCase();
+          var ratio = (h.sign[2] - h.sign[0]) / (h.sign[3] - h.sign[1]);
+          return { house: h, side: sideOf(i), z: houseZ(i), sign: texture(paintSign(name, ratio, h.dark)) };
+        });
+        T.sign = texture(paintSign(payoff.getAttribute('data-sign'), 278 / 34));
+        T.search = texture(paintSearch()); T.query = texture(paintQuery());
+        // The rest arrives in walking order, while the opening still covers it
         stops.reduce(function (chain, li, i) {
-          return chain.then(function () { return load(li.getAttribute('data-img')); }).then(function (img) {
-            // Crop to the screen's shape; every one of these pages reads from the top
-            var s = screens[i], ar = SCREEN.w / SCREEN.h, ia = img.naturalWidth / img.naturalHeight;
-            s.uv = ia > ar ? [0.5 - ar / ia / 2, 0, 0.5 + ar / ia / 2, 1] : [0, 0, 1, ia / ar];
-            s.light = averageOf(img); s.tex = texture(img); kick();
+          return chain.then(function () {
+            var n = 'shops-' + HOUSES[i % HOUSES.length].pic;
+            return Promise.all([T[n] ? 0 : need(n), load(li.getAttribute('data-img')).then(function (img) {
+              shops[i].page = texture(img); shops[i].ratio = img.naturalWidth / img.naturalHeight; kick();
+            })]);
           }).catch(function () {});
-        }, Promise.resolve());
+        }, Promise.resolve()).then(function () { return need('square'); }).catch(function () {});
       });
     }
 
@@ -305,134 +327,202 @@
       if (p !== portrait) { portrait = p; keys = buildKeys(p); }
     }
 
-    function bind(tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); }
-
-    // cx, cy: the point of the picture to keep in the middle. zoom 1 = object-fit: cover
-    function flat(tex, cx, cy, zoom, alpha, top) {
-      var aspect = canvas.width / canvas.height;
-      var h = Math.max(1, aspect / RATIO) * zoom, w = h * RATIO / aspect;     // in half-stages
-      var x = clamp((0.5 - cx) * 2 * w, 1 - w, w - 1), y = (cy - 0.5) * 2 * h;
-      y = h >= 1 ? clamp(y, 1 - h, h - 1) : h - 1;                            // smaller than the stage: sit on the floor
-      gl.useProgram(FLAT.p); gl.disable(gl.DEPTH_TEST);
-      bind(tex); gl.uniform1i(FLAT.u.s, 0);
-      gl.uniform4f(FLAT.u.box, x - w, y - h, x + w, y + h);
-      gl.uniform1f(FLAT.u.a, alpha); gl.uniform1f(FLAT.u.top, top);
-      gl.bindVertexArray(M.quad.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    function quad(tex, kind, o, eu, ev, tint, uv, hole) {
+      var u = P.quad.u;
+      gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1f(u.kind, kind);
+      gl.uniform3fv(u.o, o); gl.uniform3fv(u.u, eu); gl.uniform3fv(u.v, ev);
+      gl.uniform3fv(u.tint, tint); gl.uniform4fv(u.uvr, uv || [0, 0, 1, 1]); gl.uniform4fv(u.hole, hole || [2, 2, 2, 2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
 
-    function approach(t) {
-      var k = clamp(t / ENTER, 0, 1), e = Math.pow(k, 1.6);
-      var from = portrait ? 0.66 : 1, zoom = from * Math.pow(6.2 / from, e);
-      flat(T['orbit'], mix(portrait ? 0.7 : 0.5, 0.713, smooth(k * 2.2)), mix(0.5, 0.508, smooth(k * 2.2)), zoom,
-        1 - smooth((k - 0.72) / 0.28), portrait ? 1 - smooth((zoom - 0.9) / 0.4) : 0);
-    }
+    function draw(t, sway, time, snow) {
+      var cam = cameraAt(keys, t), aspect = canvas.width / canvas.height, free = smooth(t / 0.4);
+      cam.x += sway * 0.25 * free; cam.yaw += sway * 0.02 * free;
 
-    function draw(t, sway) {
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0.008, 0.02, 0.047, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      if (t > ENTER * 0.7) station(t, sway);
-      if (t < ENTER) approach(t);
-    }
-
-    function station(t, sway) {
-      var cam = cameraAt(keys, t), aspect = canvas.width / canvas.height;
-      var free = smooth((t - ENTER) / 0.2);
-      cam.x += sway * 0.12 * free; cam.yaw += sway * 0.02 * free;
-
-      // The lens of the pictures, cropped like object-fit: cover. A phone needs
-      // a wider one inside, or the screens would not fit across it.
-      var ky = 0.5 / F / RATIO, wide = portrait ? mix(1, 1.58, smooth((t - ENTER) / 0.3)) : 1;
+      // The lens of the pictures, cropped like object-fit: cover. A phone gets
+      // a wider one on the way, or the shop windows would not fit across it.
+      var ky = 0.5 / F / RATIO;
       if (aspect > RATIO) ky *= RATIO / aspect;
-      ky *= wide;
-      var kx = ky * aspect;
-
-      var pos = [cam.x, cam.y, cam.z];
-      var f = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), -Math.cos(cam.yaw) * Math.cos(cam.pitch)];
-      var r = norm(cross(f, [0, 1, 0])), u = cross(r, f), n = 0.08, z = 120;
+      if (portrait) ky *= mix(mix(1, 1.3, smooth(t / 0.9)), 1.5, smooth(t - LAST + 1));
+      var kx = ky * aspect, up = cam.rise;
+      var pos = [cam.x, 0, cam.z], sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw), n = 0.08, z = 160;
       var A = (z + n) / (n - z), B = 2 * z * n / (n - z);
+      var fd = sy * pos[0] - cy * pos[2], rd = cy * pos[0] + sy * pos[2];
       var vp = new Float32Array([
-        r[0] / kx, u[0] / ky, -f[0] * A, f[0],
-        r[1] / kx, u[1] / ky, -f[1] * A, f[1],
-        r[2] / kx, u[2] / ky, -f[2] * A, f[2],
-        -dot(r, pos) / kx, -dot(u, pos) / ky, dot(f, pos) * A + B, -dot(f, pos)]);
+        cy / kx, -up * sy / ky, -sy * A, sy,
+        0, 1 / ky, 0, 0,
+        sy / kx, up * cy / ky, cy * A, -cy,
+        -rd / kx, up * fd / ky, fd * A + B, -fd]);
 
-      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
-      gl.useProgram(WALL.p);
-      gl.uniformMatrix4fv(WALL.u.vp, false, vp); gl.uniform1i(WALL.u.s, 0);
-      gl.uniform3fv(WALL.u.cam, pos); gl.uniform1f(WALL.u.f, F); gl.uniform1f(WALL.u.a, 1);
-      function walls(m, tex, at, tint, dim) {
-        bind(tex); gl.bindVertexArray(m.vao);
-        gl.uniform3f(WALL.u.at, 0, 0, at); gl.uniform3fv(WALL.u.tint, tint); gl.uniform1f(WALL.u.dim, dim);
+      function use(p) {
+        gl.useProgram(p.p);
+        gl.uniformMatrix4fv(p.u.vp, false, vp); gl.uniform1i(p.u.s, 0); gl.uniform3fv(p.u.cam, pos);
+      }
+      function wall(m, tex, horizon, at, kind, alpha) {
+        if (!tex) return;
+        gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindVertexArray(m.vao);
+        gl.uniform3f(P.wall.u.at, 0, 0, at); gl.uniform1f(P.wall.u.f, F); gl.uniform1f(P.wall.u.cy, horizon);
+        gl.uniform1f(P.wall.u.ahead, kind); gl.uniform1f(P.wall.u.a, alpha);
         gl.drawArrays(gl.TRIANGLES, 0, m.n);
       }
-      if (cam.z > -2) walls(M.port, T.port, PORT_Z, [1, 1, 1], 0);
-      var here = -cam.z / UNIT;
-      for (var i = Math.max(0, Math.floor(here) - 1); i < MODULES; i++) {
-        walls(M.corridor, T.corridor, -i * UNIT + NEAR, i ? [1, 1, 1] : [1.12, 1, 0.9], 0.03);
-      }
-      walls(M.room, T.window, END_Z, [1.08, 1.08, 1.08], 0.012);
 
-      gl.useProgram(QUAD.p);
-      gl.uniformMatrix4fv(QUAD.u.vp, false, vp); gl.uniform1i(QUAD.u.s, 0); gl.uniform3fv(QUAD.u.cam, pos);
-      gl.bindVertexArray(M.quad.vao);
-      function quad(tex, kind, o, eu, ev, tint, uv, dim) {
-        bind(tex); gl.uniform1f(QUAD.u.kind, kind); gl.uniform1f(QUAD.u.dim, dim || 0);
-        gl.uniform3fv(QUAD.u.o, o); gl.uniform3fv(QUAD.u.u, eu); gl.uniform3fv(QUAD.u.v, ev);
-        gl.uniform3fv(QUAD.u.tint, tint); gl.uniform4fv(QUAD.u.uvr, uv || [0, 0, 1, 1]);
-        gl.uniform2f(QUAD.u.size, Math.hypot(eu[0], eu[1], eu[2]), Math.hypot(ev[0], ev[1], ev[2]));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.activeTexture(gl.TEXTURE0);
+
+      gl.disable(gl.DEPTH_TEST);
+      gl.useProgram(P.sky.p); gl.uniform1f(P.sky.u.ky, ky); gl.uniform1f(P.sky.u.up, up);
+      gl.bindVertexArray(M.quad.vao); gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      var opening = 1 - smooth((t - 0.12) / 0.38);     // how much of the opening picture is left
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+      if (opening < 1) {
+        use(P.wall); gl.uniform1f(P.wall.u.soft, 0);
+        gl.uniform1f(P.wall.u.edge, smooth((t - LAST + 1.1) / 0.8));
+        wall(M.square, T.square, SQUARE.horizon, END_Z, 2, 1);
+        use(P.ground);
+        gl.bindTexture(gl.TEXTURE_2D, T.ground); gl.bindVertexArray(M.quad.vao);
+        gl.uniform3f(P.ground.u.o, -HALF, -EYE, 0); gl.uniform3f(P.ground.u.u, 2 * HALF, 0, 0); gl.uniform3f(P.ground.u.v, 0, 0, END_Z - 7);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
+        // The street's snow runs on into the square's
+        use(P.wall); gl.uniform1f(P.wall.u.soft, 3.4);
+        gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -4);
+        wall(M.yard, T.square, SQUARE.horizon, END_Z, 0, 1);
+        gl.disable(gl.POLYGON_OFFSET_FILL);
+        gl.uniform1f(P.wall.u.soft, 0);
+        use(P.quad);
+        street(t, cam.z);
       }
 
-      for (i = stops.length - 1; i >= 0; i--) {
-        var s = screens[i], w = SCREEN.w, h = SCREEN.h, sd = s.side;
-        if (s.z > cam.z + 5) continue;
-        // Screens come on as you reach them, and stay on behind you
-        var on = mix(0.34, 1, smooth((t - i - 1 + 0.95) / 0.6));
-        function light(k) { return s.light.map(function (c) { return (c * 0.7 + 0.12) * k * on; }); }
-        gl.depthMask(false);
-        quad(T.glow, 1, [sd * (HALF - 0.02), SCREEN.y - 1.75, s.z + sd * -2.9], [0, 0, sd * 5.8], [0, 3.5, 0], light(0.5), null, 0.05);
-        quad(T.glow, 1, [sd * 2.4, -2.38, s.z + 2.6], [-sd * 4.2, 0, 0], [0, 0, -5.2], light(0.42), null, 0.05);
-        quad(T.glow, 1, [-sd * (HALF - 0.02), -1.6, s.z - 3], [0, 0, 6], [0, 3.6, 0], light(0.16), null, 0.05);
-        gl.depthMask(true);
-        // The screen stands a hand's width off the wall
-        quad(s.tex, 2, [sd * (HALF - 0.13), SCREEN.y - h / 2, s.z - sd * w / 2], [0, 0, sd * w], [0, h, 0], [on, on, on], s.uv, 0.025);
+      // The opening picture: its first houses stay, the rest dissolves into the street
+      use(P.wall);
+      if (opening > 0) {
+        gl.disable(gl.DEPTH_TEST);
+        wall(M.far, T.snow, OPEN.horizon, 0, 1, opening);
+        wall(M.sides, T.snow, OPEN.horizon, 0, 0, opening);
+        wall(M.floor, T.snow, OPEN.horizon, 0, 0, opening);
       }
+      if (cam.z > -FIRST - 1) wall(M.near, T.snow, OPEN.horizon, 0, 0, 1);
 
-      var mine = smooth((t - LAST + 0.6) / 0.5);
-      if (mine > 0) {
-        var W = portrait ? 1.75 : 2.3, H = W * 440 / 1200, zz = END_Z - (portrait ? 5.6 : 4.6), yy = portrait ? 0.35 : 0.22;
-        gl.depthMask(false);
-        quad(T.glow, 1, [-W * 0.8, yy - H * 1.1, zz - 0.05], [W * 1.6, 0, 0], [0, H * 2.2, 0], [0.1 * mine, 0.24 * mine, 0.5 * mine]);
-        quad(T.yours, 0, [-W / 2, yy - H / 2, zz], [W, 0, 0], [0, H, 0], [mine, mine, mine]);
+      if (snow > 0) {
+        gl.enable(gl.DEPTH_TEST); gl.depthMask(false);
+        use(P.snow); gl.uniform1f(P.snow.u.time, time); gl.uniform1f(P.snow.u.a, snow); gl.uniform1f(P.snow.u.px, canvas.height / ky / 2);
+        gl.bindVertexArray(M.snow.vao); gl.drawArrays(gl.POINTS, 0, FLAKES);
         gl.depthMask(true);
       }
     }
 
-        /* ---- Scroll drives everything ---- */
+    function part(x0, y0, x1, y1) { return [x0 / PX, y0 / PY, x1 / PX, y1 / PY]; }
+    function put(tex, kind, p, tint, uv, hole) { quad(tex, kind, p[0], p[1], p[2], tint, uv, hole); }
 
+    // One house. Returns a function that places things on its front, in the picture's own coordinates
+    function house(h, side, z, width, camZ, open) {
+      var tex = T['shops-' + h.pic];
+      if (!tex || z - width > camZ + 1) return null;
+      var m = width / (h.x[1] - h.x[0]), x0 = h.x[0], x1 = h.x[1], up = h.upper;
+      function at(l, t, r, b, out) {       // left, top, right, bottom, metres into the street
+        return [[side * (HALF - (out || 0)), -EYE + (h.base - b) * m, z + side * (l - (x0 + x1) / 2) * m],
+          [0, 0, side * (r - l) * m], [0, (b - t) * m, 0]];
+      }
+      put(tex, 0, at(x0, 0, x1, h.base), [0.9, 0.9, 0.95], part(x0, 0, x1, h.base), open && part(h.win[0], h.win[1], h.win[2], h.win[3]));
+      put(tex, 0, at(x0, -up, x1, 0), [0.8, 0.8, 0.88], part(x0, 0, x1, up));
+      // Snowy ledges where the floors meet and under the roof, then the roof itself
+      [[0, 0.16, 0.2], [-up, 0.34, 0.45]].forEach(function (l) {
+        var y = l[0], deep = l[1] / m, under = at(x0, y, x1, y + deep * 0.4);
+        put(T['shops-1'], 0, at(x0, y - deep * 0.6, x1, y + deep * 0.4, l[2]), [0.95, 0.95, 1], part(95, 201, 480, 222));
+        quad(tex, 0, under[0], under[1], [-side * l[2], 0, 0], [0.3, 0.3, 0.36], part(x0, up - 6, x1, up - 2));
+      });
+      var top = at(x0, -up, x1, -up - 0.2 / m, 0.45);
+      quad(T.ground, 0, top[0], top[1], [side * 3.4, 3.6, 0], [0.92, 0.97, 1.12], [0.03, 0, 0.2, 1]);
+      return at;
+    }
+
+    function street(t, camZ) {
+      gl.bindVertexArray(M.quad.vao);
+      // Half-width houses close the gaps left by the stagger
+      house(NARROW, 1, -(FIRST + UNIT / 4), UNIT / 2, camZ);
+      house(NARROW, -1, END_Z + UNIT / 4, UNIT / 2, camZ);
+      // Both sides carry on past the last client, to the far side of the square
+      for (var n = 0; n < 2; n++) {
+        house(HOUSES[n * 3], -1, END_Z - (n + 0.5) * UNIT, UNIT, camZ);
+        house(HOUSES[n * 3 + 1], 1, END_Z - (n + 0.5) * UNIT, UNIT, camZ);
+      }
+      if (stops.length % 2) house(HOUSES[0], 1, houseZ(stops.length), UNIT, camZ);
+
+      shops.forEach(function (s, i) {
+        var h = s.house, at = house(h, s.side, s.z, UNIT, camZ, true);
+        if (!at) return;
+        var w = h.win, W = w[2] - w[0], H = w[3] - w[1];
+        // A window brightens as you reach it, and stays lit behind you
+        var on = mix(0.8, 1, smooth((t - i - 1 + 0.95) / 0.6));
+        // The shop's own warm back wall, a step behind the glass
+        put(T['shops-' + h.pic], 0, at(w[0] - W * 0.25, w[1] - H * 0.3, w[2] + W * 0.25, w[3] + H * 0.12, -0.2),
+          [on, on * 0.97, on * 0.92], part(w[0] + W * 0.12, w[1] + H * 0.4, w[2] - W * 0.12, w[3] - H * 0.2));
+        if (s.page) {
+          // The page stands in the window, as wide as fits. Every one of these reads from the top
+          var pw = W * 0.92, ph = Math.min(H * 0.95, pw / 1.9), ar = pw / ph, x = w[0] + (W - pw) / 2, y = w[3] - H * 0.02 - (H - ph) * 0.3;
+          var uv = s.ratio > ar ? [0.5 - ar / s.ratio / 2, 0, 0.5 + ar / s.ratio / 2, 1] : [0, 0, 1, s.ratio / ar];
+          put(s.page, 0, at(x, y - ph, x + pw, y, -0.07), [on, on, on], uv);
+        }
+        put(s.sign, 2, at(h.sign[0], h.sign[1], h.sign[2], h.sign[3], 0.03), [1, 1, 1]);
+      });
+
+      // Light: windows on the snow in front of them, and strings of bulbs overhead
+      gl.depthMask(false);
+      shops.forEach(function (s) {
+        if (s.z - UNIT > camZ + 1 || !T['shops-' + s.house.pic]) return;
+        var z = s.z + windowAt(s.house, s.side), sd = s.side;
+        quad(T.glow, 1, [sd * (HALF + 2.4), -EYE + 0.02, z + 3.4], [-sd * 7.4, 0, 0], [0, 0, -6.8], [0.5, 0.3, 0.1]);
+        quad(T.glow, 1, [sd * (HALF - 0.05), -EYE - 0.6, z - sd * 3.6], [0, 0, sd * 7.2], [0, 4.6, 0], [0.2, 0.12, 0.04]);
+      });
+      for (var g = 0, z = END_Z + 2; z < -FIRST; z += UNIT * 0.8, g++) {
+        quad(T.garland, 2, [-HALF, 4.6 + (g % 2) * 0.5, z], [2 * HALF, 0, 0], [0, 2.0, 0], [1, 1, 1]);
+      }
+      var mine = smooth((t - LAST + 1) / 0.7);
+      if (T.square && mine > 0) {
+        var px = SQUARE.far / F / PX, zz = END_Z - SQUARE.far + 0.03;
+        [[T.sign, 361, 235, 639, 269], [T.search, 357, 283, 460, 412], [T.query, 545, 283, 648, 412]].forEach(function (q) {
+          quad(q[0], 2, [(q[1] - 500) * px, (SQUARE.horizon * PY - q[4]) * px, zz],
+            [(q[3] - q[1]) * px, 0, 0], [0, (q[4] - q[2]) * px, 0], [mine, mine, mine]);
+        });
+        quad(T.glow, 1, [-4.6, -EYE + 0.02, zz + 4.2], [9.2, 0, 0], [0, 0, -7], [0.42 * mine, 0.25 * mine, 0.09 * mine]);
+      }
+      gl.depthMask(true);
+    }
+
+    /* ---- Scroll drives everything ---- */
+
+    // Snow falls for a while after the last thing the visitor did, then thins out
+    var CALM = 15, FADE = 3;
     var now = -1, swayNow = 0, swayTo = 0, raf = 0, last = 0, ready = false, alive = true;
+    var time = 0, flakes = 0, active = 0, drawn = 0;
 
-    function kick() { if (ready && alive && !raf) { last = 0; raf = requestAnimationFrame(tick); } }
+    function kick() {
+      active = performance.now();
+      if (ready && alive && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+    }
     function tick(ms) {
       raf = 0;
-      var want = timeAt();
-      var box = root.getBoundingClientRect();
+      var want = timeAt(), box = root.getBoundingClientRect();
       if (box.bottom < 0 || box.top > innerHeight) { now = want; return; }
       var dt = last ? Math.min(ms - last, 60) : 16; last = ms;
-      if (now < 0) now = want;
       now += (want - now) * (1 - Math.exp(-dt / 95));
       swayNow += (swayTo - swayNow) * (1 - Math.exp(-dt / 260));
       if (Math.abs(want - now) < 0.0006) now = want;
       if (Math.abs(swayTo - swayNow) < 0.002) swayNow = swayTo;
-      draw(now, swayNow);
-      if (now !== want || swayNow !== swayTo) raf = requestAnimationFrame(tick);
+      var idle = (performance.now() - active) / 1000, moving = now !== want || swayNow !== swayTo;
+      time += dt / 1000;
+      flakes = Math.min(1, flakes + dt / 1500, clamp((CALM + FADE - idle) / FADE, 0, 1));
+      // Falling snow alone does not need every frame
+      if (moving || ms - drawn > 30 || !flakes) { draw(now, swayNow, time, flakes); drawn = ms; }
+      if (moving || flakes > 0) raf = requestAnimationFrame(tick);
     }
 
     canvas.addEventListener('webglcontextlost', function () { alive = false; root.classList.remove('is-live'); });
 
     return build().then(function () {
-      resize(); ready = true; now = timeAt(); draw(now, 0);
+      resize(); ready = true; now = timeAt(); draw(now, 0, 0, 0);
       root.classList.add('is-live');
       window.addEventListener('scroll', kick, { passive: true });
       window.addEventListener('resize', function () { resize(); kick(); });
@@ -447,7 +537,7 @@
      Kept outside start() so the captions work even before the pictures do.   */
 
   // The first leg lasts until the headline has scrolled away, however tall it
-  // is on this screen. The last stretch holds still in front of the window.
+  // is on this screen. The last stretch holds still in front of the last shop.
   var INTRO = 1.9, HOLD = 0.85, SPAN = 0, copy = root.querySelector('.hero--matrix');
   function measure() {
     var rest = stops.length + HOLD, h = copy.offsetHeight;
@@ -480,7 +570,7 @@
   window.addEventListener('resize', function () { measure(); captions(); });
   measure(); captions();
 
-  // Tabbing to a caption flies you to its screen
+  // Tabbing to a caption walks you to its shop
   root.addEventListener('focusin', function (e) {
     if (!e.target.matches(':focus-visible')) return;
     var li = e.target.closest('.walk-stops > li'), t = li ? stops.indexOf(li) + 1 : payoff.contains(e.target) ? LAST : 0;
@@ -496,7 +586,7 @@
       start().catch(plain);
     } catch (e) { plain(); }
   }
-  function plain() { root.classList.add('is-plain'); }   // no flight: the still and a list
+  function plain() { root.classList.add('is-plain'); }   // no walk: the still and a list
   WAKE.forEach(function (e) { window.addEventListener(e, wake, { passive: true }); });
   if (scrollY > 0) wake();
 })();
