@@ -456,9 +456,14 @@
         var w = h.win, W = w[2] - w[0], H = w[3] - w[1];
         // A window brightens as you reach it, and stays lit behind you
         var on = mix(0.8, 1, smooth((t - i - 1 + 0.95) / 0.6));
-        // The shop's own warm back wall, a step behind the glass
+        // The shop's own back wall, a step behind the glass, a shade darker than the page in front of it
         put(T['shops-' + h.pic], 0, at(w[0] - W * 0.25, w[1] - H * 0.3, w[2] + W * 0.25, w[3] + H * 0.12, -0.2),
-          [on, on * 0.97, on * 0.92], part(w[0] + W * 0.12, w[1] + H * 0.4, w[2] - W * 0.12, w[3] - H * 0.2));
+          [on * 0.84, on * 0.84, on * 0.84], part(w[0] + W * 0.12, w[1] + H * 0.4, w[2] - W * 0.12, w[3] - H * 0.2));
+        // Two spotlights in the ceiling, washing down that wall
+        for (var b = 0; b < 2; b++) {
+          var bx = w[0] + W * (0.27 + 0.46 * b);
+          put(T.glow, 1, at(bx - W * 0.27, w[1], bx + W * 0.27, w[1] + H * 0.8, -0.19), [on * 0.3, on * 0.295, on * 0.28], [0, 0.5, 1, 1]);
+        }
         if (s.page) {
           // The page stands in the window, as wide as fits. Every one of these reads from the top
           var pw = W * 0.92, ph = Math.min(H * 0.95, pw / 1.9), ar = pw / ph, x = w[0] + (W - pw) / 2, y = w[3] - H * 0.02 - (H - ph) * 0.3;
@@ -473,8 +478,8 @@
       shops.forEach(function (s) {
         if (s.z - UNIT > camZ + 1 || !T['shops-' + s.house.pic]) return;
         var z = s.z + windowAt(s.house, s.side), sd = s.side;
-        quad(T.glow, 1, [sd * (HALF + 2.4), -EYE + 0.02, z + 3.4], [-sd * 7.4, 0, 0], [0, 0, -6.8], [0.5, 0.3, 0.1]);
-        quad(T.glow, 1, [sd * (HALF - 0.05), -EYE - 0.6, z - sd * 3.6], [0, 0, sd * 7.2], [0, 4.6, 0], [0.2, 0.12, 0.04]);
+        quad(T.glow, 1, [sd * (HALF + 2.4), -EYE + 0.02, z + 3.4], [-sd * 7.4, 0, 0], [0, 0, -6.8], [0.32, 0.31, 0.29]);
+        quad(T.glow, 1, [sd * (HALF - 0.05), -EYE - 0.6, z - sd * 3.6], [0, 0, sd * 7.2], [0, 4.6, 0], [0.13, 0.125, 0.115]);
       });
       for (var g = 0, z = END_Z + 2; z < -FIRST; z += UNIT * 0.8, g++) {
         quad(T.garland, 2, [-HALF, 4.6 + (g % 2) * 0.5, z], [2 * HALF, 0, 0], [0, 2.0, 0], [1, 1, 1]);
@@ -486,7 +491,7 @@
           quad(q[0], 2, [(q[1] - 500) * px, (SQUARE.horizon * PY - q[4]) * px, zz],
             [(q[3] - q[1]) * px, 0, 0], [0, (q[4] - q[2]) * px, 0], [mine, mine, mine]);
         });
-        quad(T.glow, 1, [-4.6, -EYE + 0.02, zz + 4.2], [9.2, 0, 0], [0, 0, -7], [0.42 * mine, 0.25 * mine, 0.09 * mine]);
+        quad(T.glow, 1, [-4.6, -EYE + 0.02, zz + 4.2], [9.2, 0, 0], [0, 0, -7], [0.29 * mine, 0.28 * mine, 0.26 * mine]);
       }
       gl.depthMask(true);
     }

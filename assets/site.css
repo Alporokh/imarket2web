@@ -2646,3 +2646,25 @@ main .crumbs.crumbs + * { margin-top: var(--hero-gap); }
   .orbit-track:not(.orbit-track--portrait) .orbit-stage { position: relative; height: auto; }
   .orbit-hint { display: none; }
 }
+
+/* Fireworks: fireworks.js puts a canvas in every [data-fireworks] hero. It
+   sits behind the text, and thins out towards it so the text stays clear. */
+[data-fireworks] { position: relative; isolation: isolate; overflow: hidden; }
+.fireworks {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: -1; pointer-events: none;
+  opacity: 0; transition: opacity .6s ease;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.12) 30%, #000 62%);
+  mask-image: linear-gradient(to right, rgba(0,0,0,.12) 30%, #000 62%);
+}
+.fireworks.is-on { opacity: 1; }
+/* These two heroes have picture layers of their own: go above those */
+.svc-hero > .fireworks { z-index: 2; }
+.audit-hero > .fireworks { z-index: 1; }
+/* A service hero holds one column of text; the canvas is not a second one */
+.hero[data-fireworks] { display: block; }
+.galaxy-hero[data-fireworks] .galaxy-canvas { opacity: .5; }
+@media (max-width: 760px) {
+  .fireworks { -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0,0,0,.35) 60%, rgba(0,0,0,.2)); mask-image: linear-gradient(to bottom, #000, rgba(0,0,0,.35) 60%, rgba(0,0,0,.2)); }
+  .fireworks.is-on { opacity: .6; }
+}

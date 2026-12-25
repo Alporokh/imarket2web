@@ -1,0 +1,35 @@
+/* The map of Europe behind the insights hero. Paired with assets/europe.js.
+   The map and Santa are plain images, so they are there without scripts. */
+
+.europe{position:relative;isolation:isolate;overflow:hidden;background:#070b16;color:#fff;
+  background-image:radial-gradient(90% 80% at 70% 0%,#14264d 0%,transparent 70%)}
+.europe-map{position:absolute;z-index:-3;right:max(0px,calc(50vw - 800px));top:50%;width:min(58vw,940px);aspect-ratio:1000/881;transform:translateY(-50%)}
+.europe-land{display:block;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(transparent 0,#000 4%,#000 92%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(transparent 0,#000 4%,#000 92%,transparent 100%);
+  mask-composite:intersect}
+.europe-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.europe-santa{position:absolute;z-index:-1;width:clamp(150px,23vw,340px);height:auto;left:62%;top:34%;pointer-events:none;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.europe.is-live .europe-santa{left:0;top:0;opacity:0;will-change:transform,opacity}
+.europe::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(to right,rgba(7,11,22,.96) 0%,rgba(7,11,22,.8) 36%,rgba(7,11,22,.2) 50%,transparent 60%)}
+.europe-copy{min-height:clamp(600px,80vh,820px);padding-top:var(--space-3);padding-bottom:var(--hero-gap)}
+.europe-copy .h1{margin-top:var(--space-3);max-width:min(var(--measure-hero),54%)}
+.europe-copy .lead{margin-top:var(--space-3);max-width:min(var(--measure-lead),42%)}
+.europe-copy .hero-ctas{margin-top:var(--space-4)}
+.europe-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:var(--space-4) 0 0;padding:0;font-size:14px;color:var(--on-dark-2)}
+.europe-key li{display:flex;align-items:center;gap:9px}
+.europe-key li::before{content:"";width:13px;height:13px;border-radius:3px;background:#2a6fe0;box-shadow:0 0 0 1px #cfe3ff}
+.europe-key li+li::before{background:#f2bd55;box-shadow:0 0 0 1px #fff6da}
+
+@media (max-width:900px){
+  .europe-copy{min-height:0;padding-bottom:calc(88vw + 24px)}
+  .europe-copy .h1,.europe-copy .lead{max-width:none}
+  .europe-map{right:-3vw;width:106vw;top:auto;bottom:0;transform:none}
+  .europe-land{-webkit-mask-image:linear-gradient(transparent 0,#000 12%);mask-image:linear-gradient(transparent 0,#000 12%)}
+  .europe-santa{top:auto;bottom:44vw;left:38%;width:40vw}
+  .europe.is-live .europe-santa{bottom:auto}
+  .europe::before{display:none}
+}
