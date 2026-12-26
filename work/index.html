@@ -53,7 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../assets/site.css?v=2026-12-18">
-  <link rel="stylesheet" href="../assets/squares.css?v=2026-12-28">
+  <link rel="stylesheet" href="../assets/cases-map.css?v=2026-12-28">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,7 +79,7 @@
         "@type": "ItemList",
         "@id": "https://imarket2web.com/work/#list",
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
-        "numberOfItems": 7,
+        "numberOfItems": 8,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -122,6 +122,12 @@
             "position": 7,
             "name": "COSTAS - beauty salon website and SEO case study, Poznań",
             "url": "https://imarket2web.com/work/costas/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "Pasjonaci Rekrutacji - recruitment agency website, Poznań",
+            "url": "https://pasjonacirekrutacji.pl/"
           }
         ]
       },
@@ -195,19 +201,20 @@
 
 <main id="main">
 
-  <!-- ================= HERO: MARKET SQUARES ================= -->
-  <section class="squares dark" aria-label="SEO case studies">
-    <div class="squares-photos" aria-hidden="true">
-      <div class="squares-photo"><picture><source media="(max-width: 900px)" srcset="../images/squares/poznan-m.webp"><img src="../images/squares/poznan.webp" alt="" width="1920" height="1200" fetchpriority="high"></picture></div>
-    </div>
-    <div class="squares-in wrap">
-      <div class="squares-copy">
+  <!-- ================= HERO: EU MAP OVER POZNAŃ ================= -->
+  <section class="cmap dark" aria-label="SEO case studies">
+    <picture class="cmap-photo" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="../images/cases/poznan-m.webp">
+      <img src="../images/cases/poznan.webp" srcset="../images/cases/poznan-1300.webp 1300w, ../images/cases/poznan.webp 2200w" sizes="100vw" alt="" width="2200" height="1103" fetchpriority="high">
+    </picture>
+    <div class="cmap-in wrap">
+      <div class="cmap-copy">
         <nav class="crumbs" aria-label="Breadcrumb">
         <a href="../">Home</a><span>/</span><span aria-current="page">Work</span>
         </nav>
         <p class="tag tag--dark tag--h1">Case studies</p>
         <h1 class="d h2-xl">SEO case studies <span class="accent">and websites</span></h1>
-        <p class="lead">Websites, local SEO and Google Business Profiles for service businesses. Seven projects: beauty salons, massage studios, a tattoo studio, a freight company and a game studio.</p>
+        <p class="lead">Websites, local SEO and Google Business Profiles for service businesses. Eight projects: beauty salons, massage studios, a tattoo studio, a recruitment agency, a freight company and a game studio.</p>
         <div class="hero-ctas">
         <a href="../seo-audit/" class="btn">Get a free SEO audit
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
@@ -215,49 +222,28 @@
         <a href="../estimate/" class="btn-ghost">Estimate your project</a>
         </div>
       </div>
-      <div class="squares-view">
-        <div class="squares-map" role="radiogroup" aria-label="Market squares of Poland: choose a city on the map">
-          <img src="../images/squares/poland.svg" alt="Map of Poland with the market squares of twelve cities" width="1000" height="938">
-          <svg class="squares-route" viewBox="0 0 1000 938" aria-hidden="true"><path pathLength="1" d=""/></svg>
-          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="true" tabindex="0" style="--x:27.6%;--y:41.8%" data-x="27.6" data-y="41.8" data-photo="../images/squares/poznan.webp" data-place="Old Market Square"><span>Poznań</span></button>
-          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:38.1%;--y:30.1%" data-x="38.1" data-y="30.1" data-photo="../images/squares/bydgoszcz.webp" data-place="Old Market Square"><span>Bydgoszcz</span></button>
-          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:43.9%;--y:32.0%" data-x="43.9" data-y="32.0" data-photo="../images/squares/torun.webp" data-place="Old Town Market Square"><span>Toruń</span></button>
-          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:44.5%;--y:9.4%" data-x="44.5" data-y="9.4" data-photo="../images/squares/gdansk.webp" data-place="Long Market"><span>Gdańsk</span></button>
-          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:67.2%;--y:44.7%" data-x="67.2" data-y="44.7" data-photo="../images/squares/warszawa.webp" data-place="Old Town Market Square"><span>Warsaw</span></button>
-          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:76.8%;--y:60.0%" data-x="76.8" data-y="60.0" data-photo="../images/squares/kazimierz.webp" data-place="Market Square"><span>Kazimierz Dolny</span></button>
-          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:83.0%;--y:61.0%" data-x="83.0" data-y="61.0" data-photo="../images/squares/lublin.webp" data-place="Old Town Market Square"><span>Lublin</span></button>
-          <button type="button" class="squares-pin squares-pin--b" role="radio" aria-checked="false" tabindex="-1" style="--x:90.2%;--y:69.6%" data-x="90.2" data-y="69.6" data-photo="../images/squares/zamosc.webp" data-place="Great Market Square"><span>Zamość</span></button>
-          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:75.2%;--y:71.0%" data-x="75.2" data-y="71.0" data-photo="../images/squares/sandomierz.webp" data-place="Market Square"><span>Sandomierz</span></button>
-          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:78.1%;--y:81.7%" data-x="78.1" data-y="81.7" data-photo="../images/squares/rzeszow.webp" data-place="Market Square"><span>Rzeszów</span></button>
-          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:57.1%;--y:81.8%" data-x="57.1" data-y="81.8" data-photo="../images/squares/krakow.webp" data-place="Main Market Square"><span>Kraków</span></button>
-          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:28.0%;--y:63.8%" data-x="28.0" data-y="63.8" data-photo="../images/squares/wroclaw.webp" data-place="Market Square"><span>Wrocław</span></button>
-        </div>
-        <div class="squares-bar">
-          <button type="button" class="squares-step" data-step="-1" aria-label="Previous square"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
-          <p class="squares-now" aria-live="polite"><b>Poznań</b><span>Old Market Square</span></p>
-          <button type="button" class="squares-step" data-step="1" aria-label="Next square"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <div class="cmap-map">
+        <div>
+          <img src="../images/cases/eu.svg" alt="Map of the European Union" width="850" height="791">
+          <svg class="cmap-road" viewBox="0 0 850 791" aria-hidden="true"><path pathLength="1" d=""/></svg>
+          <ul class="cmap-cities">
+            <li class="home t" style="--x:55.1%;--y:43.9%"><span>Poznań</span></li>
+            <li class="b" style="--x:61.9%;--y:44.0%"><span>Warsaw</span></li>
+            <li class="l" style="--x:49.2%;--y:43.7%"><span>Berlin</span></li>
+            <li class="l" style="--x:51.0%;--y:50.8%"><span>Prague</span></li>
+            <li style="--x:54.6%;--y:56.3%"><span>Vienna</span></li>
+            <li style="--x:65.1%;--y:22.3%"><span>Tallinn</span></li>
+            <li class="l" style="--x:55.9%;--y:23.6%"><span>Stockholm</span></li>
+            <li class="b" style="--x:78.6%;--y:46.3%"><span>Kyiv</span></li>
+            <li style="--x:73.7%;--y:65.3%"><span>Bucharest</span></li>
+            <li class="l" style="--x:71.2%;--y:84.8%"><span>Athens</span></li>
+            <li class="b" style="--x:47.2%;--y:74.8%"><span>Rome</span></li>
+            <li class="b" style="--x:13.7%;--y:74.5%"><span>Madrid</span></li>
+            <li class="b" style="--x:29.4%;--y:52.7%"><span>Paris</span></li>
+            <li class="t" style="--x:17.8%;--y:36.4%"><span>Dublin</span></li>
+          </ul>
         </div>
       </div>
-    </div>
-    <div class="wrap">
-      <details class="squares-credits">
-        <summary>Photo credits</summary>
-        <ul>
-          <li>Poznań: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Bydgoszcz: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Toruń: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Gdańsk: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Warsaw: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Kazimierz Dolny: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Lublin: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Zamość: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Sandomierz: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Rzeszów: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Kraków: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Wrocław: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
-          <li>Wikimedia Commons, cropped</li>
-        </ul>
-      </details>
     </div>
   </section>
 
@@ -275,6 +261,7 @@
           <tr><th scope="row"><a href="../work/stin-tattoo-studio/">Stin Tattoo Studio</a></th><td>Tattoo studio</td><td>Prague, Czechia</td><td>English, Czech</td><td>Portfolio website, local SEO, articles</td></tr>
           <tr><th scope="row"><a href="../work/beauty-massage/">Beauty Massage</a></th><td>Massage studio</td><td>Prague 4, Czechia</td><td>Czech, English, Russian</td><td>Website, SEO, local content</td></tr>
           <tr><th scope="row"><a href="../work/costas/">COSTAS</a></th><td>Beauty salon &amp; training school</td><td>Poznań, Poland</td><td>Polish</td><td>Website moved from Tilda, new design, local SEO</td></tr>
+          <tr><th scope="row"><a href="https://pasjonacirekrutacji.pl/" target="_blank" rel="noopener">Pasjonaci Rekrutacji<span class="vh"> (opens in a new tab)</span></a></th><td>Recruitment agency</td><td>Poznań, Poland</td><td>Polish</td><td>Website</td></tr>
           <tr><th scope="row"><a href="../work/migrona/">Migrona OÜ</a></th><td>B2B freight forwarding</td><td>Tallinn, Estonia</td><td>English, Estonian, Russian</td><td>B2B website, service pages</td></tr>
           <tr><th scope="row"><a href="../work/kevuru-games/">Kevuru Games</a></th><td>Game art &amp; development</td><td>USA / Poland</td><td>English</td><td>SEO content, service pages, infographics (in-house role)</td></tr>
         </tbody>
@@ -284,7 +271,7 @@
 
   <!-- ================= PROJECT GRID ================= -->
   <section class="wrap" style="padding-bottom:var(--section-y);">
-    <h2 class="d h2 measure mb-5">Seven projects</h2>
+    <h2 class="d h2 measure mb-5">Eight projects</h2>
     <div class="grid-2 shuffle" data-shuffle data-shuffle-mode="push" data-shuffle-stagger="95" data-shuffle-push="58">
 
       <article class="card project">
@@ -363,6 +350,20 @@
         <p class="project-note"><a href="../work/costas/" class="link-mono">Read the COSTAS case study</a></p>
       </article>
 
+      <article class="card project project--wide">
+        <div class="shot" style="background:var(--blue-tint);border-color:var(--blue-tint-line);">
+          <img src="../images/work/pasjonaci-rekrutacji.webp" alt="Pasjonaci Rekrutacji recruitment agency website homepage" loading="lazy" width="1280" height="660">
+        </div>
+        <div class="project-meta">
+          <div>
+            <h3 class="d">Pasjonaci Rekrutacji</h3>
+            <div class="sub">Recruitment agency · Poznań, Poland</div>
+          </div>
+        </div>
+        <p class="project-note">Website in Polish for an agency that recruits permanent staff: industries, hiring process, contact form and an article on recruitment costs.</p>
+        <div class="chips"><span class="chip">Website</span><span class="chip">PL</span></div>
+        <p class="project-note"><a href="https://pasjonacirekrutacji.pl/" target="_blank" rel="noopener" class="link-mono">Visit the Pasjonaci Rekrutacji website<span class="vh"> (opens in a new tab)</span></a></p>
+      </article>
       <article class="card project project--wide">
         <div class="shot" style="background:var(--dark);border-color:var(--dark-border);">
           <img src="../images/work/migrona.webp" alt="Migrona OÜ freight forwarding website homepage" loading="lazy" width="1400" height="838">
@@ -492,6 +493,6 @@
 <script src="../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../assets/contact.js?v=2026-12-18" defer></script>
 <script src="../assets/shuffle.js?v=2026-09-27" defer></script>
-<script src="../assets/squares.js?v=2026-12-28" defer></script>
+<script src="../assets/cases-map.js?v=2026-12-28" defer></script>
 </body>
 </html>

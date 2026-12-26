@@ -537,27 +537,23 @@ One thing to confirm: the quote says "Alena", the site says "Olena Porokh".
 Left exactly as written, since altering a client's words is not ours to do -
 but if that is a typo on their side, ask them to reissue it.
 
-## Work page hero - the market squares of Poland
+## Work page hero - the EU map over Poznań
 
-`assets/squares.js`, `assets/squares.css` and `images/squares/`, on `/work/`,
+`assets/cases-map.js`, `assets/cases-map.css` and `images/cases/`, on `/work/`,
 `/pl/realizacje/`, `/uk/roboty/` and `/ru/raboty/`.
 
-Twelve old market squares, one pin each on a map of Poland. A pin opens its
-photograph across the hero. The pins are a radio group, so the arrow keys work;
-the two round buttons and a sideways swipe do the same. The first photograph,
-the map and the credits are plain HTML and stay without scripts. Under reduced
-motion the photographs change without the opening.
+The town hall in Poznań with a map of the EU over it: member states in blue,
+candidate countries in a darker shade. A gold line runs from Poznań to one city
+after another. Cities are `<li>` items in `.cmap-cities`; `--x` and `--y` are
+percentages of `eu.svg`, and `.l`, `.t` and `.b` put the name left, above or
+below the dot. Nothing moves under reduced motion.
 
-**Adding a square**, in all four pages: a `.squares-pin` (its position is a
-percentage of the map, `--x`/`--y` for the CSS and `data-x`/`data-y` for the
-road), a line in `.squares-credits`, and two files in `images/squares/`:
-`name.webp`, 1920 px wide, and `name-m.webp`, 900 px wide, for phones. Labels
-sit right of the pin; `--l` puts one left and `--b` below, to keep them apart.
-Files are cached by name, so replace a photograph under a new name.
-
-**The photographs are other people's work**, from Wikimedia Commons under open
-licences. The licences ask for the author, a link and a note of changes, so
-keep the credits list in step with the pictures.
+`eu.svg` is drawn from Natural Earth 1:10m (public domain), with Crimea in
+Ukraine. The photo is "Stary Rynek Poznań panorama" by Borzpoz, Wikimedia
+Commons, CC0, so no credit is required:
+<https://commons.wikimedia.org/wiki/File:Stary_Rynek_Pozna%C5%84_panorama.jpg>.
+The bottom strip is cropped away because passers-by were recognisable there.
+Files are cached by name, so replace the photo under a new name.
 
 The scene the pages had before was the particle orbit. `assets/orbit.js` now
 only draws the portrait on the about pages.
