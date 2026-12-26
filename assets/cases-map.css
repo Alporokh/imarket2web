@@ -1,0 +1,46 @@
+/* Hero of the cases pages: Poznań town hall behind a map of the EU. Paired
+   with assets/cases-map.js. Photo, map and city names are plain HTML and stay
+   without scripts. */
+
+.cmap{position:relative;isolation:isolate;overflow:hidden;background:#060a14;color:#fff}
+.cmap-photo{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cmap-photo img{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);max-width:none;object-fit:cover;transform:translate3d(var(--px,0),var(--py,0),0)}
+.cmap::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to right,rgba(5,9,19,.94) 0%,rgba(5,9,19,.86) 38%,rgba(5,9,19,.42) 56%,rgba(5,9,19,.12) 78%),
+    linear-gradient(rgba(5,9,19,.5),transparent 22%,transparent 72%,rgba(5,9,19,.8))}
+.cmap-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);column-gap:clamp(24px,3vw,48px);align-items:center;
+  min-height:clamp(620px,84vh,820px);padding-top:var(--space-3);padding-bottom:var(--space-4)}
+.cmap-copy h1{margin-top:var(--space-3);font-size:clamp(34px,4.1vw,60px)}
+.cmap-copy .lead{margin-top:var(--space-3);max-width:500px;color:#e3e8f2}
+.cmap-copy .hero-ctas{margin-top:var(--space-4)}
+
+.cmap-map{position:relative;aspect-ratio:850/791;width:100%;max-width:700px;margin:0 auto}
+.cmap-map>div{position:relative}
+.cmap-map img{display:block;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(to right,#000 86%,transparent),linear-gradient(transparent,#000 13%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,#000 86%,transparent),linear-gradient(transparent,#000 13%);mask-composite:intersect}
+.cmap-road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cmap-road path{fill:none;stroke:#ffd98a;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.cmap-cities{list-style:none;margin:0;padding:0;position:absolute;inset:0;font:600 14px/1 var(--font)}
+.cmap-cities li{position:absolute;left:var(--x);top:var(--y);white-space:nowrap;text-shadow:0 1px 3px #000,0 0 9px #000}
+.cmap-cities li::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(90,157,255,.75),0 0 16px 4px rgba(90,157,255,.6);transition:background .4s ease,box-shadow .4s ease}
+.cmap-cities span{position:absolute;left:13px;top:-7px}
+.cmap-cities .l span{left:auto;right:13px}
+.cmap-cities .t span{left:0;top:-29px;transform:translateX(-50%)}
+.cmap-cities .b span{left:0;top:14px;transform:translateX(-50%)}
+.cmap-cities .home,.cmap-cities .is-lit{color:#ffe2a3}
+.cmap-cities .home::before,.cmap-cities .is-lit::before{background:#ffd98a;box-shadow:0 0 0 3px rgba(255,217,138,.4),0 0 24px 8px rgba(255,190,80,.7)}
+.cmap-cities .home::before{transform:scale(1.45)}
+
+@media (max-width:900px){
+  .cmap{--shot:128vw}
+  .cmap-photo{top:auto;bottom:0;height:calc(var(--shot) + 40px)}
+  .cmap::before{top:auto;height:calc(var(--shot) + 42px);background:linear-gradient(#060a14 0,rgba(6,10,20,.3) 18%,rgba(6,10,20,.1) 75%,rgba(6,10,20,.6) 100%)}
+  .cmap-in{display:block;min-height:0;padding-bottom:0}
+  .cmap-map{height:var(--shot);aspect-ratio:auto;margin-top:var(--space-4);width:auto;max-width:none}
+  .cmap-map>div{position:relative;width:100%;aspect-ratio:850/791}
+  .cmap-cities{font-size:12px}
+  .cmap-cities li::before{left:-4px;top:-4px;width:8px;height:8px}
+  .cmap-cities span{left:11px;top:-6px}
+  .cmap-cities .l span{right:11px}
+}

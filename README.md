@@ -537,7 +537,28 @@ One thing to confirm: the quote says "Alena", the site says "Olena Porokh".
 Left exactly as written, since altering a client's words is not ours to do -
 but if that is a typo on their side, ask them to reissue it.
 
-## Work page hero - the particle orbit
+## Work page hero - the EU map over Poznań
+
+`assets/cases-map.js`, `assets/cases-map.css` and `images/cases/`, on `/work/`,
+`/pl/realizacje/`, `/uk/roboty/` and `/ru/raboty/`.
+
+The town hall in Poznań with a map of the EU over it: member states in blue,
+candidate countries in a darker shade. A gold line runs from Poznań to one city
+after another. Cities are `<li>` items in `.cmap-cities`; `--x` and `--y` are
+percentages of `eu.svg`, and `.l`, `.t` and `.b` put the name left, above or
+below the dot. Nothing moves under reduced motion.
+
+`eu.svg` is drawn from Natural Earth 1:10m (public domain), with Crimea in
+Ukraine. The photo is "Stary Rynek Poznań panorama" by Borzpoz, Wikimedia
+Commons, CC0, so no credit is required:
+<https://commons.wikimedia.org/wiki/File:Stary_Rynek_Pozna%C5%84_panorama.jpg>.
+The bottom strip is cropped away because passers-by were recognisable there.
+Files are cached by name, so replace the photo under a new name.
+
+The scene the pages had before was the particle orbit. `assets/orbit.js` now
+only draws the portrait on the about pages.
+
+## The particle orbit
 
 `assets/orbit.js` plus `images/orbit-scene.webp` (2000x857, 195 KB).
 
