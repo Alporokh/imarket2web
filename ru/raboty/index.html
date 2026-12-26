@@ -53,6 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../../assets/site.css?v=2026-12-18">
+  <link rel="stylesheet" href="../../assets/squares.css?v=2026-12-28">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -158,23 +159,63 @@
 
 <main id="main">
 
-  <!-- ================= PAGE HERO - orbit ================= -->
-  <section class="orbit-track" data-orbit aria-label="Кейсы">
-    <div class="orbit-stage">
-      <canvas class="orbit-canvas" data-src="../../images/orbit-scene.webp" aria-hidden="true"></canvas>
-      <div class="wrap orbit-copy">
+  <!-- ================= HERO: MARKET SQUARES ================= -->
+  <section class="squares dark" aria-label="Кейсы">
+    <div class="squares-photos" aria-hidden="true">
+      <div class="squares-photo"><picture><source media="(max-width: 900px)" srcset="../../images/squares/poznan-m.webp"><img src="../../images/squares/poznan.webp" alt="" width="1920" height="1200" fetchpriority="high"></picture></div>
+    </div>
+    <div class="squares-in wrap">
+      <div class="squares-copy">
         <nav class="crumbs" aria-label="Навигационная цепочка">
-          <a href="../../ru/">Главная</a><span>/</span><span aria-current="page">Кейсы</span>
+        <a href="../../ru/">Главная</a><span>/</span><span aria-current="page">Кейсы</span>
         </nav>
-        <div class="work-intro">
-          <div>
-            <p class="tag tag--dark tag--h1">Кейсы · семь бизнесов</p>
-            <h1 class="d h2-xl">Семь бизнесов. Семь систем роста, <span class="accent">а не семь сайтов</span>.</h1>
-            <p class="lead">Каждый проект здесь начинался одинаково: сервисный бизнес, который хорошо делает свою работу, но которого не видно в поиске. Менялся никогда не сам дизайн. Менялся порядок, в котором строились слои.</p>
-          </div>
+        <p class="tag tag--dark tag--h1">Кейсы · семь бизнесов</p>
+        <h1 class="d h2-xl">Семь бизнесов. Семь систем роста, <span class="accent">а не семь сайтов</span>.</h1>
+        <p class="lead">Каждый проект здесь начинался одинаково: сервисный бизнес, который хорошо делает свою работу, но которого не видно в поиске. Менялся никогда не сам дизайн. Менялся порядок, в котором строились слои.</p>
+      </div>
+      <div class="squares-view">
+        <div class="squares-map" role="radiogroup" aria-label="Рыночные площади Польши: выберите город на карте">
+          <img src="../../images/squares/poland.svg" alt="Карта Польши с рыночными площадями двенадцати городов" width="1000" height="938">
+          <svg class="squares-route" viewBox="0 0 1000 938" aria-hidden="true"><path pathLength="1" d=""/></svg>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="true" tabindex="0" style="--x:27.6%;--y:41.8%" data-x="27.6" data-y="41.8" data-photo="../../images/squares/poznan.webp" data-place="Старая рыночная площадь"><span>Познань</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:38.1%;--y:30.1%" data-x="38.1" data-y="30.1" data-photo="../../images/squares/bydgoszcz.webp" data-place="Старая рыночная площадь"><span>Быдгощ</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:43.9%;--y:32.0%" data-x="43.9" data-y="32.0" data-photo="../../images/squares/torun.webp" data-place="Староместская рыночная площадь"><span>Торунь</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:44.5%;--y:9.4%" data-x="44.5" data-y="9.4" data-photo="../../images/squares/gdansk.webp" data-place="Длинный рынок"><span>Гданьск</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:67.2%;--y:44.7%" data-x="67.2" data-y="44.7" data-photo="../../images/squares/warszawa.webp" data-place="Рыночная площадь Старого города"><span>Варшава</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:76.8%;--y:60.0%" data-x="76.8" data-y="60.0" data-photo="../../images/squares/kazimierz.webp" data-place="Рыночная площадь"><span>Казимеж-Дольны</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:83.0%;--y:61.0%" data-x="83.0" data-y="61.0" data-photo="../../images/squares/lublin.webp" data-place="Рыночная площадь Старого города"><span>Люблин</span></button>
+          <button type="button" class="squares-pin squares-pin--b" role="radio" aria-checked="false" tabindex="-1" style="--x:90.2%;--y:69.6%" data-x="90.2" data-y="69.6" data-photo="../../images/squares/zamosc.webp" data-place="Большая рыночная площадь"><span>Замосць</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:75.2%;--y:71.0%" data-x="75.2" data-y="71.0" data-photo="../../images/squares/sandomierz.webp" data-place="Рыночная площадь"><span>Сандомир</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:78.1%;--y:81.7%" data-x="78.1" data-y="81.7" data-photo="../../images/squares/rzeszow.webp" data-place="Рыночная площадь"><span>Жешув</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:57.1%;--y:81.8%" data-x="57.1" data-y="81.8" data-photo="../../images/squares/krakow.webp" data-place="Главная рыночная площадь"><span>Краков</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:28.0%;--y:63.8%" data-x="28.0" data-y="63.8" data-photo="../../images/squares/wroclaw.webp" data-place="Рыночная площадь"><span>Вроцлав</span></button>
+        </div>
+        <div class="squares-bar">
+          <button type="button" class="squares-step" data-step="-1" aria-label="Предыдущая площадь"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+          <p class="squares-now" aria-live="polite"><b>Познань</b><span>Старая рыночная площадь</span></p>
+          <button type="button" class="squares-step" data-step="1" aria-label="Следующая площадь"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
       </div>
-      <span class="orbit-hint mono" aria-hidden="true">Прокрутите от солнца к земле &darr;</span>
+    </div>
+    <div class="wrap">
+      <details class="squares-credits">
+        <summary>Авторы фото</summary>
+        <ul>
+          <li>Познань: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Быдгощ: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Торунь: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Гданьск: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Варшава: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Казимеж-Дольны: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Люблин: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Замосць: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Сандомир: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Жешув: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Краков: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Вроцлав: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Wikimedia Commons, кадр обрезан</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -403,6 +444,6 @@
 <script src="../../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../../assets/contact.js?v=2026-12-18" defer></script>
 <script src="../../assets/shuffle.js?v=2026-09-27" defer></script>
-<script src="../../assets/orbit.js?v=2026-09-27" defer></script>
+<script src="../../assets/squares.js?v=2026-12-28" defer></script>
 </body>
 </html>

@@ -53,6 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../assets/site.css?v=2026-12-18">
+  <link rel="stylesheet" href="../assets/squares.css?v=2026-12-28">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -194,28 +195,69 @@
 
 <main id="main">
 
-  <!-- ================= PAGE HERO - orbit ================= -->
-  <section class="orbit-track" data-orbit aria-label="SEO case studies">
-    <div class="orbit-stage">
-      <canvas class="orbit-canvas" data-src="../images/orbit-scene.webp" aria-hidden="true"></canvas>
-      <div class="wrap orbit-copy">
+  <!-- ================= HERO: MARKET SQUARES ================= -->
+  <section class="squares dark" aria-label="SEO case studies">
+    <div class="squares-photos" aria-hidden="true">
+      <div class="squares-photo"><picture><source media="(max-width: 900px)" srcset="../images/squares/poznan-m.webp"><img src="../images/squares/poznan.webp" alt="" width="1920" height="1200" fetchpriority="high"></picture></div>
+    </div>
+    <div class="squares-in wrap">
+      <div class="squares-copy">
         <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="../">Home</a><span>/</span><span aria-current="page">Work</span>
+        <a href="../">Home</a><span>/</span><span aria-current="page">Work</span>
         </nav>
-        <div class="work-intro">
-          <div>
-            <p class="tag tag--dark tag--h1">Case studies · seven businesses</p>
-            <h1 class="d h2-xl">SEO case studies: <span class="accent">seven businesses, seven growth systems</span></h1>
-            <p class="lead">These SEO case studies cover seven service businesses in Poland, Czechia, Estonia and the US. Each one was good at its work and hard to find in search. What changed was never only the design. It was the order in which the layers were built.</p>
-            <div class="hero-ctas">
-              <a href="../seo-audit/" class="btn">Get a free SEO audit
-                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-              </a>
-              <a href="../estimate/" class="btn-ghost">Estimate your project</a>
-            </div>
-          </div>
+        <p class="tag tag--dark tag--h1">Case studies · seven businesses</p>
+        <h1 class="d h2-xl">SEO case studies: <span class="accent">seven businesses, seven growth systems</span></h1>
+        <p class="lead">These SEO case studies cover seven service businesses in Poland, Czechia, Estonia and the US. Each one was good at its work and hard to find in search. What changed was never only the design. It was the order in which the layers were built.</p>
+        <div class="hero-ctas">
+        <a href="../seo-audit/" class="btn">Get a free SEO audit
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="../estimate/" class="btn-ghost">Estimate your project</a>
         </div>
       </div>
+      <div class="squares-view">
+        <div class="squares-map" role="radiogroup" aria-label="Market squares of Poland: choose a city on the map">
+          <img src="../images/squares/poland.svg" alt="Map of Poland with the market squares of twelve cities" width="1000" height="938">
+          <svg class="squares-route" viewBox="0 0 1000 938" aria-hidden="true"><path pathLength="1" d=""/></svg>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="true" tabindex="0" style="--x:27.6%;--y:41.8%" data-x="27.6" data-y="41.8" data-photo="../images/squares/poznan.webp" data-place="Old Market Square"><span>Poznań</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:38.1%;--y:30.1%" data-x="38.1" data-y="30.1" data-photo="../images/squares/bydgoszcz.webp" data-place="Old Market Square"><span>Bydgoszcz</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:43.9%;--y:32.0%" data-x="43.9" data-y="32.0" data-photo="../images/squares/torun.webp" data-place="Old Town Market Square"><span>Toruń</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:44.5%;--y:9.4%" data-x="44.5" data-y="9.4" data-photo="../images/squares/gdansk.webp" data-place="Long Market"><span>Gdańsk</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:67.2%;--y:44.7%" data-x="67.2" data-y="44.7" data-photo="../images/squares/warszawa.webp" data-place="Old Town Market Square"><span>Warsaw</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:76.8%;--y:60.0%" data-x="76.8" data-y="60.0" data-photo="../images/squares/kazimierz.webp" data-place="Market Square"><span>Kazimierz Dolny</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:83.0%;--y:61.0%" data-x="83.0" data-y="61.0" data-photo="../images/squares/lublin.webp" data-place="Old Town Market Square"><span>Lublin</span></button>
+          <button type="button" class="squares-pin squares-pin--b" role="radio" aria-checked="false" tabindex="-1" style="--x:90.2%;--y:69.6%" data-x="90.2" data-y="69.6" data-photo="../images/squares/zamosc.webp" data-place="Great Market Square"><span>Zamość</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:75.2%;--y:71.0%" data-x="75.2" data-y="71.0" data-photo="../images/squares/sandomierz.webp" data-place="Market Square"><span>Sandomierz</span></button>
+          <button type="button" class="squares-pin" role="radio" aria-checked="false" tabindex="-1" style="--x:78.1%;--y:81.7%" data-x="78.1" data-y="81.7" data-photo="../images/squares/rzeszow.webp" data-place="Market Square"><span>Rzeszów</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:57.1%;--y:81.8%" data-x="57.1" data-y="81.8" data-photo="../images/squares/krakow.webp" data-place="Main Market Square"><span>Kraków</span></button>
+          <button type="button" class="squares-pin squares-pin--l" role="radio" aria-checked="false" tabindex="-1" style="--x:28.0%;--y:63.8%" data-x="28.0" data-y="63.8" data-photo="../images/squares/wroclaw.webp" data-place="Market Square"><span>Wrocław</span></button>
+        </div>
+        <div class="squares-bar">
+          <button type="button" class="squares-step" data-step="-1" aria-label="Previous square"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+          <p class="squares-now" aria-live="polite"><b>Poznań</b><span>Old Market Square</span></p>
+          <button type="button" class="squares-step" data-step="1" aria-label="Next square"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <details class="squares-credits">
+        <summary>Photo credits</summary>
+        <ul>
+          <li>Poznań: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Bydgoszcz: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Toruń: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Gdańsk: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Warsaw: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Kazimierz Dolny: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Lublin: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Zamość: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Sandomierz: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Rzeszów: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Kraków: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Wrocław: <a href="https://commons.wikimedia.org/" rel="noopener">PLACEHOLDER</a>, PLACEHOLDER, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a></li>
+          <li>Wikimedia Commons, cropped</li>
+        </ul>
+      </details>
     </div>
   </section>
 
@@ -459,6 +501,6 @@
 <script src="../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../assets/contact.js?v=2026-12-18" defer></script>
 <script src="../assets/shuffle.js?v=2026-09-27" defer></script>
-<script src="../assets/orbit.js?v=2026-09-27" defer></script>
+<script src="../assets/squares.js?v=2026-12-28" defer></script>
 </body>
 </html>

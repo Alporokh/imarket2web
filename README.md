@@ -537,7 +537,32 @@ One thing to confirm: the quote says "Alena", the site says "Olena Porokh".
 Left exactly as written, since altering a client's words is not ours to do -
 but if that is a typo on their side, ask them to reissue it.
 
-## Work page hero - the particle orbit
+## Work page hero - the market squares of Poland
+
+`assets/squares.js`, `assets/squares.css` and `images/squares/`, on `/work/`,
+`/pl/realizacje/`, `/uk/roboty/` and `/ru/raboty/`.
+
+Twelve old market squares, one pin each on a map of Poland. A pin opens its
+photograph across the hero. The pins are a radio group, so the arrow keys work;
+the two round buttons and a sideways swipe do the same. The first photograph,
+the map and the credits are plain HTML and stay without scripts. Under reduced
+motion the photographs change without the opening.
+
+**Adding a square**, in all four pages: a `.squares-pin` (its position is a
+percentage of the map, `--x`/`--y` for the CSS and `data-x`/`data-y` for the
+road), a line in `.squares-credits`, and two files in `images/squares/`:
+`name.webp`, 1920 px wide, and `name-m.webp`, 900 px wide, for phones. Labels
+sit right of the pin; `--l` puts one left and `--b` below, to keep them apart.
+Files are cached by name, so replace a photograph under a new name.
+
+**The photographs are other people's work**, from Wikimedia Commons under open
+licences. The licences ask for the author, a link and a note of changes, so
+keep the credits list in step with the pictures.
+
+The scene the pages had before was the particle orbit. `assets/orbit.js` now
+only draws the portrait on the about pages.
+
+## The particle orbit
 
 `assets/orbit.js` plus `images/orbit-scene.webp` (2000x857, 195 KB).
 
