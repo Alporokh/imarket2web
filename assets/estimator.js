@@ -91,7 +91,7 @@ const PL = {
   'The build, with the search work it already covers':
     'Sama strona, wraz z pracą SEO, która już jest w jej cenie',
   'Exactly what you selected': 'Dokładnie to, co wybrałaś',
-  'Every layer of the growth system': 'Wszystkie usługi',
+  'All services': 'Wszystkie usługi',
   'Fast-track': 'Przyspieszony',
   'Standard': 'Standardowy',
   'Google Sheets integration': 'Integracja z arkuszem Google',
@@ -177,7 +177,7 @@ const UK = {
   'The build, with the search work it already covers':
     'Сам сайт, разом із SEO-роботою, яка вже в його вартості',
   'Exactly what you selected': 'Саме те, що ви обрали',
-  'Every layer of the growth system': 'Усі послуги',
+  'All services': 'Усі послуги',
   'Fast-track': 'Прискорений',
   'Standard': 'Стандартний',
   'Step ': 'Крок ',
@@ -266,7 +266,7 @@ const RU = {
   'The build, with the search work it already covers':
     'Сам сайт вместе с SEO-работой, которая уже входит в его стоимость',
   'Exactly what you selected': 'Ровно то, что вы выбрали',
-  'Every layer of the growth system': 'Все услуги',
+  'All services': 'Все услуги',
   'Fast-track': 'Ускоренный',
   'Standard': 'Стандартный',
   'Step ': 'Шаг ',
@@ -703,7 +703,7 @@ function renderResult() {
   // Tier comparison
   setTier('essential', t.essential, T('The build, with the search work it already covers'));
   setTier('recommended', t.recommended, T('Exactly what you selected'));
-  setTier('complete', t.complete, T('Every layer of the growth system'));
+  setTier('complete', t.complete, T('All services'));
 
   document.getElementById('estimate-payload').value = plainText(r, t);
   lastResult = r;
