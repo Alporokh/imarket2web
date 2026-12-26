@@ -74,8 +74,8 @@ const PL = {
   'Search package: SEO strategy, Google Business Profile, blog and analytics':
     'Pakiet wyszukiwarkowy: strategia SEO, wizytówka Google, blog i analityka',
   'All-in-one search package': 'Pakiet wyszukiwarkowy w jednym',
-  'Monthly growth plan': 'Miesięczny plan wzrostu',
-  'Monthly growth plan, per month': 'Miesięczny plan wzrostu, za miesiąc',
+  'Monthly growth plan': 'Stała opieka',
+  'Monthly growth plan, per month': 'Stała opieka, za miesiąc',
   'Content plans and their automation, Google Ads each month, blog posts, backlink registration':
     'Plany treści i ich automatyzacja, Google Ads co miesiąc, wpisy blogowe, rejestracja linków',
   'Any language you sell in. Separate keyword research and copy per language, never machine translation over the first':
@@ -91,7 +91,7 @@ const PL = {
   'The build, with the search work it already covers':
     'Sama strona, wraz z pracą SEO, która już jest w jej cenie',
   'Exactly what you selected': 'Dokładnie to, co wybrałaś',
-  'Every layer of the growth system': 'Wszystkie warstwy systemu wzrostu',
+  'Every layer of the growth system': 'Wszystkie usługi',
   'Fast-track': 'Przyspieszony',
   'Standard': 'Standardowy',
   'Google Sheets integration': 'Integracja z arkuszem Google',
@@ -160,8 +160,8 @@ const UK = {
   'Search package: SEO strategy, Google Business Profile, blog and analytics':
     'Пошуковий пакет: SEO-стратегія, Google Бізнес-профіль, блог і аналітика',
   'All-in-one search package': 'Пошуковий пакет усе в одному',
-  'Monthly growth plan': 'Місячний план зростання',
-  'Monthly growth plan, per month': 'Місячний план зростання, за місяць',
+  'Monthly growth plan': 'Постійний супровід',
+  'Monthly growth plan, per month': 'Постійний супровід, за місяць',
   'Content plans and their automation, Google Ads each month, blog posts, backlink registration':
     'Контент-плани та їхня автоматизація, Google Ads щомісяця, статті в блог, реєстрація посилань',
   'Any language you sell in. Separate keyword research and copy per language, never machine translation over the first':
@@ -177,7 +177,7 @@ const UK = {
   'The build, with the search work it already covers':
     'Сам сайт, разом із SEO-роботою, яка вже в його вартості',
   'Exactly what you selected': 'Саме те, що ви обрали',
-  'Every layer of the growth system': 'Усі шари системи зростання',
+  'Every layer of the growth system': 'Усі послуги',
   'Fast-track': 'Прискорений',
   'Standard': 'Стандартний',
   'Step ': 'Крок ',
@@ -244,8 +244,8 @@ const RU = {
   'Search package: SEO strategy, Google Business Profile, blog and analytics':
     'Поисковый пакет: SEO-стратегия, Гугл Бизнес Профиль, блог и аналитика',
   'All-in-one search package': 'Поисковый пакет все в одном',
-  'Monthly growth plan': 'Ежемесячный план роста',
-  'Monthly growth plan, per month': 'Ежемесячный план роста, в месяц',
+  'Monthly growth plan': 'Постоянное сопровождение',
+  'Monthly growth plan, per month': 'Постоянное сопровождение, в месяц',
   'Content plans and their automation, Google Ads each month, blog posts, backlink registration':
     'Контент-планы и их автоматизация, Google Ads каждый месяц, статьи в блог, регистрация ссылок',
   'Any language you sell in. Separate keyword research and copy per language, never machine translation over the first':
@@ -266,7 +266,7 @@ const RU = {
   'The build, with the search work it already covers':
     'Сам сайт вместе с SEO-работой, которая уже входит в его стоимость',
   'Exactly what you selected': 'Ровно то, что вы выбрали',
-  'Every layer of the growth system': 'Все слои системы роста',
+  'Every layer of the growth system': 'Все услуги',
   'Fast-track': 'Ускоренный',
   'Standard': 'Стандартный',
   'Step ': 'Шаг ',
