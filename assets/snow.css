@@ -1,0 +1,28 @@
+/* =========================================================================
+   The snowy city - home page hero: one picture, falling snow (snow.js), text.
+   ========================================================================= */
+
+.snow { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+  min-height: min(calc(100svh - 73px), 940px);
+  background: #1b2a45 url("../images/snow/city.webp") center / cover no-repeat; }
+@media (min-width: 981px) { .snow { min-height: min(calc(100svh - 82px), 940px); } }
+/* Keeps the text readable over the picture */
+.snow::before { content: ""; position: absolute; inset: 0; z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(10,13,24,.74) 0%, rgba(10,13,24,.62) 38%, rgba(10,13,24,.2) 60%, transparent 76%),
+    linear-gradient(0deg, rgba(13,15,24,.6), transparent 26%); }
+.snow canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.snow .hero--matrix { width: 100%; }
+
+.snow h1, .snow .lead, .snow .langs > .mono, .snow .btn-ghost { color: #fff; }
+.snow h1 .accent { color: #EAF3FF; }
+.snow .lead { font-weight: 500; }
+.snow .tag--dark { color: #fff; }
+.snow .btn-ghost { background: rgba(18,18,20,.55); border-color: rgba(255,255,255,.6); }
+.snow .langs .chip { background: rgba(18,18,20,.72); color: #fff; }
+.snow .langs .chip--any { background: rgba(22,104,216,.8); }
+
+@media (max-width: 800px), (max-aspect-ratio: 4/5) {
+  .snow { background-image: url("../images/snow/city-tall.webp"); }
+  .snow::before { background: linear-gradient(180deg, rgba(10,13,24,.68) 0%, rgba(10,13,24,.62) 65%, rgba(13,15,24,.35) 100%); }
+}

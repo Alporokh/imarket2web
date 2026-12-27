@@ -326,34 +326,22 @@ applied (European Commission enlargement package, November 2026).
 `insights/index.html` and uncomment the article grid below it. Each article is
 its own folder, e.g. `insights/why-one-page-per-treatment/index.html`.
 
-## Hero - the walk
+## Hero - the snowy city
 
-The four home pages open on a snowy old-town street at dusk. Scrolling walks
-down it: each shop is a real client with their real website in the display
-window, and the last shop, on a small square, carries the visitor's name.
-`assets/walk.js` draws it, `assets/walk.css` lays it out, and the pattern comes
-from the MIT-licensed [walk-in skill](https://github.com/Motionsites-AI/walk-in-skill).
+The four home pages open on one picture of a snowy old-town street at dusk,
+with falling snow and white text over it.
 
-- **Six pictures, no library.** `images/walk/` holds the opening view
-  (`snow.webp`), four pictures with two house fronts each (`shops-1` to
-  `shops-4`) and the last square. They were made with Nano Banana 2.
-  `ground.webp` is the opening's snow laid flat. `walk.js` builds a 3D street
-  from them with WebGL2 and stands the screenshots behind the shop windows.
-- **Nothing runs or downloads until the visitor scrolls, taps, types or moves
-  the pointer.** Until then the page shows `snow.webp` (or `snow-tall.webp`).
-- **Falling snow** stops 18 seconds after the last interaction, and all drawing
-  stops with it.
-- **Reduced motion, no WebGL2, no scripts, or a phone held sideways:** the still
-  stays and the captions become a plain list of clients.
+- `assets/snow.css` holds the picture, the shading behind the text and the text
+  colours. `images/snow/city.webp` is the wide picture, `city-tall.webp` the one
+  for phones. Both were made with Nano Banana 2.
+- `assets/snow.js` draws the snow on a canvas. It starts after the page has
+  loaded, stops off screen, and does not run for visitors who ask for reduced
+  motion.
+- Both pictures are preloaded in the `<head>` of the home pages; the media
+  queries there must match the ones in `snow.css`.
 
-**To add a client:** add an `<li data-img>` to `.walk-stops` on all four home
-pages and change the "1 of 8" counts. The street grows by itself. From the ninth
-client on, house fronts repeat until `HOUSES` in `walk.js` gets a new one.
-`snow-tall.webp` is a capture of the first frame on a phone. If the opening view
-changes, take a new one, or the picture will jump when the walk wakes up.
-
-The shop windows are lit in neutral white, like studio spotlights. The colour is
-in the pictures themselves; `walk.js` adds two soft lights per window.
+The scroll-driven walk past the clients' shops was removed on 2026-12-27; it is
+in the git history (`assets/walk.js`).
 
 ## Service heroes - fireworks
 
