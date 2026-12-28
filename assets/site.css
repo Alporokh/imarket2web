@@ -897,6 +897,8 @@ section.wrap .dark .lead { color: var(--on-dark-2); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .prose th { font-weight: 600; color: var(--ink-2); border-bottom-color: var(--ink-2); }
+/* Lets the text column shrink, so a wide table scrolls inside it and not the page */
+.case-body > .prose { min-width: 0; }
 .prose .table-wrap { overflow-x: auto; }
 /* On phones a wide table scrolls sideways instead of squeezing its columns */
 @media (max-width: 640px) { .prose table { display: block; overflow-x: auto; } }

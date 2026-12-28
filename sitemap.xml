@@ -182,17 +182,17 @@
   </url>
   <url>
     <loc>https://imarket2web.com/insights/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://imarket2web.com/pl/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://imarket2web.com/uk/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
@@ -211,6 +211,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://imarket2web.com/insights/how-much-does-a-website-cost/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://imarket2web.com/pl/blog/jak-dodac-firme-do-chatgpt/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.5</priority>
@@ -218,6 +223,11 @@
   <url>
     <loc>https://imarket2web.com/pl/blog/wizytowka-google-jak-zalozyc/</loc>
     <lastmod>2026-12-17</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://imarket2web.com/pl/blog/ile-kosztuje-strona-internetowa/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
@@ -238,6 +248,11 @@
   <url>
     <loc>https://imarket2web.com/uk/blog/google-biznes-profil-yak-stvoryty/</loc>
     <lastmod>2026-12-20</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://imarket2web.com/uk/blog/skilky-koshtuye-sayt/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
@@ -387,7 +402,7 @@
   </url>
   <url>
     <loc>https://imarket2web.com/ru/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -408,6 +423,11 @@
   <url>
     <loc>https://imarket2web.com/ru/blog/google-biznes-profil-kak-sozdat/</loc>
     <lastmod>2026-12-25</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://imarket2web.com/ru/blog/skolko-stoit-sait/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
