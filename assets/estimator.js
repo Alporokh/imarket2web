@@ -739,7 +739,7 @@ function payloadFields() {
 
 function setTier(id, data, note) {
   document.getElementById('tier-' + id + '-price').textContent =
-    data.floor === 0 ? '-' : (data.hasFrom ? 'from ' : '') + fmt(data.floor);
+    data.floor === 0 ? '-' : (data.hasFrom ? T('from ') : '') + fmt(data.floor);
   document.getElementById('tier-' + id + '-weeks').textContent =
     data.weeksMin === 0 ? '-' : data.weeksMin + '-' + data.weeksMax + T(' weeks');
   document.getElementById('tier-' + id + '-note').textContent = note;
