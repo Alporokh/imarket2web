@@ -80,12 +80,13 @@ A full Ukrainian mirror, written for Ukrainian speakers running a business in Po
 
 ## Russian pages
 
-A full Russian version for Russian-speaking business owners living in Poland who want Polish customers to find them in Google and Google Maps. Prices are in złoty, net, as on the Polish site. Every page that has English, Polish and Ukrainian twins declares a four-way hreflang set; two pages exist only in Russian.
+A full Russian version for Russian-speaking business owners living in Poland who want Polish customers to find them in Google and Google Maps. Prices are in złoty, net, as on the Polish site. Every page that has English, Polish and Ukrainian twins declares a four-way hreflang set; three pages exist only in Russian.
 
 - [Glavnaya](https://imarket2web.com/ru/): Russian home page.
 - [Uslugi](https://imarket2web.com/ru/uslugi/): the ten disciplines in Russian, with złoty prices.
 - [SEO-audit](https://imarket2web.com/ru/audit-seo/): the free pre-order audit.
 - [Stoimost](https://imarket2web.com/ru/stoimost/): the cost estimator, in złoty.
+- [Prodvizhenie saitov v Polshe](https://imarket2web.com/ru/prodvizhenie-saitov-v-polshe/): SEO for small businesses anywhere in Poland. SEO strategy 1200 zł, monthly support 1000-1200 zł. Russian only.
 - [Google Business Profile](https://imarket2web.com/ru/google-biznes-profil/): Google Business Profile setup for businesses in Poland, 600 zł. Russian only.
 - [Kontakty](https://imarket2web.com/ru/kontakty/): phone, email, WhatsApp and Telegram.
 - [Raboty](https://imarket2web.com/ru/raboty/), [Blog](https://imarket2web.com/ru/blog/), [Brif](https://imarket2web.com/ru/brif/), [Obo mne](https://imarket2web.com/ru/obo-mne/), [Konfidencialnost](https://imarket2web.com/ru/konfidencialnost/).
