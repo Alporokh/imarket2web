@@ -80,7 +80,7 @@ A full Ukrainian mirror, written for Ukrainian speakers running a business in Po
 
 ## Russian pages
 
-A full Russian version for Russian-speaking business owners living in Poland who want Polish customers to find them in Google and Google Maps. Prices are in złoty, net, as on the Polish site. Every page that has English, Polish and Ukrainian twins declares a four-way hreflang set; three pages exist only in Russian.
+A full Russian version for Russian-speaking business owners in any country who want customers to find them in Google and Google Maps. Some pages are written specifically for businesses in Poland. Prices are in złoty, net, as on the Polish site. Every page that has English, Polish and Ukrainian twins declares a four-way hreflang set; three pages exist only in Russian.
 
 - [Glavnaya](https://imarket2web.com/ru/): Russian home page.
 - [Uslugi](https://imarket2web.com/ru/uslugi/): the ten disciplines in Russian, with złoty prices.
@@ -92,6 +92,7 @@ A full Russian version for Russian-speaking business owners living in Poland who
 - [Raboty](https://imarket2web.com/ru/raboty/), [Blog](https://imarket2web.com/ru/blog/), [Brif](https://imarket2web.com/ru/brif/), [Obo mne](https://imarket2web.com/ru/obo-mne/), [Konfidencialnost](https://imarket2web.com/ru/konfidencialnost/).
   - [Kak dobavit biznes v ChatGPT](https://imarket2web.com/ru/blog/dobavit-biznes-v-chatgpt/): Russian version of the guide.
   - [Gugl Moy Biznes: kak sozdat profil](https://imarket2web.com/ru/blog/google-biznes-profil-kak-sozdat/): Russian guide, with notes for companies in Poland.
+  - [Kak prodvigat biznes v Polshe](https://imarket2web.com/ru/blog/prodvizhenie-biznesa-v-polshe/): step-by-step plan for promoting a new business in Poland - Google Business Profile, a website in Polish, reviews, Polish directories and Google Ads. Russian only.
 
 ## About
 
