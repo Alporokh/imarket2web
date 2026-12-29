@@ -23,6 +23,8 @@
 
 .beast-scene { position: absolute; inset: 0; z-index: -2; }
 .beast-scene img, .beast-scene video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+/* The basilisk is the tallest: keep its comb in the picture on wide screens */
+@media (min-width: 901px) { .beast:has(.beast-city[src*="warsaw"]) :is(.beast-scene img, .beast-scene video) { object-position: 50% 32%; } }
 .beast-scene video { opacity: 0; pointer-events: none; }
 .beast-scene video.is-on { opacity: 1; }
 /* Not shown, so not downloaded either, unless it is needed */
@@ -34,9 +36,9 @@
 .beast::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(8,9,11,.68) 0%, rgba(8,9,11,.54) 34%, rgba(8,9,11,.1) 54%, transparent 66%),
     linear-gradient(0deg, rgba(8,9,11,.55), transparent 18%); }
-/* Prague's clock and the castle mirrors stand partly behind the text, so the shade reaches further */
+/* Most landmarks stand partly behind the text, so the shade reaches further than in Paris and Kyiv */
 @media (min-width: 901px) {
-  .beast:has(.beast-city[src*="prague"])::before, .beast:has(.beast-city[src*="notre-dame"])::before {
+  .beast:not(:has(.beast-city[src*="paris"], .beast-city[src*="kyiv"]))::before {
     background: linear-gradient(90deg, rgba(8,9,11,.74) 0%, rgba(8,9,11,.7) 42%, rgba(8,9,11,.5) 49%, transparent 60%),
       linear-gradient(0deg, rgba(8,9,11,.55), transparent 18%); }
 }
