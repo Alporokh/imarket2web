@@ -44,3 +44,9 @@
   .cmap-cities span{left:11px;top:-6px}
   .cmap-cities .l span{right:11px}
 }
+
+/* Without the photo: the map alone, in a section under the hero */
+.cmap--plain{background:var(--dark)}
+.cmap--plain::before{display:none}
+.cmap--plain>.wrap{padding-block:var(--space-4) var(--section-y,96px)}
+@media (max-width:900px){.cmap--plain .cmap-map{height:auto;aspect-ratio:850/791;margin-top:0}}

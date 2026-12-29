@@ -33,3 +33,10 @@
   .europe.is-live .europe-santa{bottom:auto}
   .europe::before{display:none}
 }
+
+/* The map alone, in a section under the hero */
+.europe--plain{background:var(--dark)}
+.europe--plain::before{display:none}
+.europe--plain>.wrap{padding-block:var(--space-4) var(--section-y,96px)}
+.europe--plain .europe-map{position:static;transform:none;width:min(100%,860px);margin:0 auto}
+.europe--plain .europe-key{justify-content:center}

@@ -53,6 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../../assets/site.css?v=2026-12-26">
+  <link rel="stylesheet" href="../../assets/beast.css?v=2027-01-01">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -131,8 +132,22 @@
 
 <main id="main">
 
-  <!-- ================= HERO ================= -->
-  <section class="dark">
+  <!-- ================= HERO: the dog of Antwerp ================= -->
+  <!-- assets/beast.css, assets/beast.js -->
+  <section class="dark beast" data-beast>
+    <picture class="beast-city" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="../../images/beasts/paris-m.webp">
+      <img src="../../images/beasts/paris.webp" alt="" width="2000" height="1129" fetchpriority="high">
+    </picture>
+    <div class="beast-stage" aria-hidden="true">
+      <div class="beast-glow"></div>
+      <div class="beast-world"></div>
+      <div class="beast-ring"><img src="../../images/beasts/leaves.webp" alt="" width="1000" height="1000" decoding="async"></div>
+      <div class="beast-walk" style="--w: 46%;">
+        <div class="beast-mirror"><img src="../../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
+        <div class="beast-body"><img src="../../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
+      </div>
+    </div>
     <div class="wrap pt-3">
       <nav class="crumbs" aria-label="Навігаційний ланцюжок">
         <a href="../../uk/">Головна</a><span>/</span><span aria-current="page">Контакти</span>
@@ -310,6 +325,7 @@
 </footer>
 
 <script src="../../assets/site.js?v=2026-12-18" defer></script>
+<script src="../../assets/beast.js?v=2027-01-01" defer></script>
 <script src="../../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../../assets/contact.js?v=2026-12-18" defer></script>
 </body>

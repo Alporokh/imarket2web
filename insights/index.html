@@ -53,6 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../assets/site.css?v=2026-12-26">
+  <link rel="stylesheet" href="../assets/beast.css?v=2027-01-01">
   <link rel="stylesheet" href="../assets/europe.css?v=2026-12-27">
   <script type="application/ld+json">
   {
@@ -144,15 +145,23 @@
 
 <main id="main">
 
-  <!-- ================= HERO: SANTA OVER EUROPE ================= -->
-  <section class="europe dark" aria-label="Insights introduction">
-    <div class="europe-map">
-      <img class="europe-land" src="../images/europe/map.svg" width="1000" height="881"
-           alt="Map of Europe: the 27 EU countries in blue. In gold, the countries on their way to joining: Ukraine, Moldova, Montenegro, Albania, Serbia, North Macedonia, Bosnia and Herzegovina, Kosovo, Georgia and Türkiye. Santa flies over them.">
+  <!-- ================= HERO: the boar of Munich ================= -->
+  <!-- assets/beast.css, assets/beast.js -->
+  <section class="dark beast" data-beast aria-label="Insights introduction">
+    <picture class="beast-city" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="../images/beasts/paris-m.webp">
+      <img src="../images/beasts/paris.webp" alt="" width="2000" height="1129" fetchpriority="high">
+    </picture>
+    <div class="beast-stage" aria-hidden="true">
+      <div class="beast-glow"></div>
+      <div class="beast-world"></div>
+      <div class="beast-ring"><img src="../images/beasts/leaves.webp" alt="" width="1000" height="1000" decoding="async"></div>
+      <div class="beast-walk" style="--w: 46%;">
+        <div class="beast-mirror"><img src="../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
+        <div class="beast-body"><img src="../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
+      </div>
     </div>
-    <canvas class="europe-sky" aria-hidden="true"></canvas>
-    <img class="europe-santa" src="../images/europe/santa.svg" alt="" width="520" height="150">
-    <div class="europe-copy wrap">
+    <div class="wrap page-hero">
       <nav class="crumbs mb-2" aria-label="Breadcrumb">
         <a href="../">Home</a><span>/</span><span aria-current="page">Insights</span>
       </nav>
@@ -163,6 +172,16 @@
         <a href="#guides" class="btn">Read the latest guide <span aria-hidden="true">↓</span></a>
         <a href="../seo-audit/" class="btn-ghost">Get a free SEO audit</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= EU MAP ================= -->
+  <section class="europe europe--plain dark">
+    <div class="wrap">
+      <div class="europe-map">
+      <img class="europe-land" src="../images/europe/map.svg" width="1000" height="881"
+           alt="Map of Europe: the 27 EU countries in blue. In gold, the countries on their way to joining: Ukraine, Moldova, Montenegro, Albania, Serbia, North Macedonia, Bosnia and Herzegovina, Kosovo, Georgia and Türkiye.">
+    </div>
       <ul class="europe-key">
         <li>EU members: 27</li>
         <li>On the way to the EU: 10</li>
@@ -351,8 +370,8 @@
 </footer>
 
 <script src="../assets/site.js?v=2026-12-18" defer></script>
+<script src="../assets/beast.js?v=2027-01-01" defer></script>
 <script src="../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../assets/contact.js?v=2026-12-18" defer></script>
-<script src="../assets/europe.js?v=2026-12-27" defer></script>
 </body>
 </html>

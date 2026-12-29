@@ -53,6 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../../assets/site.css?v=2026-12-26">
+  <link rel="stylesheet" href="../../assets/beast.css?v=2027-01-01">
   <link rel="stylesheet" href="../../assets/cases-map.css?v=2026-12-28">
   <script type="application/ld+json">
   {
@@ -159,14 +160,23 @@
 
 <main id="main">
 
-  <!-- ================= HERO: EU MAP OVER POZNAŃ ================= -->
-  <section class="cmap dark" aria-label="Кейсы">
-    <picture class="cmap-photo" aria-hidden="true">
-      <source media="(max-width: 900px)" srcset="../../images/cases/poznan-m.webp">
-      <img src="../../images/cases/poznan.webp" srcset="../../images/cases/poznan-1300.webp 1300w, ../../images/cases/poznan.webp 2200w" sizes="100vw" alt="" width="2200" height="1103" fetchpriority="high">
+  <!-- ================= HERO: the goats of Poznań ================= -->
+  <!-- assets/beast.css, assets/beast.js -->
+  <section class="dark beast" data-beast aria-label="Кейсы">
+    <picture class="beast-city" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="../../images/beasts/paris-m.webp">
+      <img src="../../images/beasts/paris.webp" alt="" width="2000" height="1129" fetchpriority="high">
     </picture>
-    <div class="cmap-in wrap">
-      <div class="cmap-copy">
+    <div class="beast-stage" aria-hidden="true">
+      <div class="beast-glow"></div>
+      <div class="beast-world"></div>
+      <div class="beast-ring"><img src="../../images/beasts/leaves.webp" alt="" width="1000" height="1000" decoding="async"></div>
+      <div class="beast-walk" style="--w: 46%;">
+        <div class="beast-mirror"><img src="../../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
+        <div class="beast-body"><img src="../../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
+      </div>
+    </div>
+    <div class="wrap page-hero">
         <nav class="crumbs" aria-label="Навигационная цепочка">
         <a href="../../ru/">Главная</a><span>/</span><span aria-current="page">Кейсы</span>
         </nav>
@@ -174,6 +184,11 @@
         <h1 class="d h2-xl">Создание сайтов и SEO: <span class="accent">кейсы</span></h1>
         <p class="lead">Сайты для бизнеса, локальное SEO и Гугл Бизнес Профиль. Восемь проектов: салоны красоты, массажные кабинеты, тату-студия, рекрутинговое агентство, грузоперевозки и игровая студия.</p>
       </div>
+  </section>
+
+  <!-- ================= EU MAP ================= -->
+  <section class="cmap cmap--plain dark">
+    <div class="wrap">
       <div class="cmap-map">
         <div>
           <img src="../../images/cases/eu.svg" alt="Карта Европейского союза" width="850" height="791">
@@ -433,6 +448,7 @@
 </footer>
 
 <script src="../../assets/site.js?v=2026-12-18" defer></script>
+<script src="../../assets/beast.js?v=2027-01-01" defer></script>
 <script src="../../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../../assets/contact.js?v=2026-12-18" defer></script>
 <script src="../../assets/shuffle.js?v=2026-09-27" defer></script>

@@ -47,7 +47,7 @@
     } else { seen = true; wake(); }
     document.addEventListener('visibilitychange', wake);
 
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (!photo || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     var raf = 0, tx = 0, ty = 0, cx = 0, cy = 0;
     function lean() {
       cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
