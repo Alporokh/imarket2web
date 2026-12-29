@@ -34,6 +34,12 @@
 .beast::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(8,9,11,.68) 0%, rgba(8,9,11,.54) 34%, rgba(8,9,11,.1) 54%, transparent 66%),
     linear-gradient(0deg, rgba(8,9,11,.55), transparent 18%); }
+/* Prague's clock and the castle mirrors stand partly behind the text, so the shade reaches further */
+@media (min-width: 901px) {
+  .beast:has(.beast-city[src*="prague"])::before, .beast:has(.beast-city[src*="notre-dame"])::before {
+    background: linear-gradient(90deg, rgba(8,9,11,.74) 0%, rgba(8,9,11,.7) 42%, rgba(8,9,11,.5) 49%, transparent 60%),
+      linear-gradient(0deg, rgba(8,9,11,.55), transparent 18%); }
+}
 
 /* ---- The text over it --------------------------------------------------- */
 .beast h1, .beast .lead, .beast .langs > .mono, .beast .tag--dark { color: #fff; }
