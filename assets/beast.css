@@ -1,106 +1,59 @@
 /* =========================================================================
    City animals - the hero of every main page
    -------------------------------------------------------------------------
-   A black and white city square at night. A ring of jungle leaves opens in
-   it and the city's animal walks out, in full colour. Paired with
-   assets/beast.js, which only starts and stops the movement: without scripts,
-   and for visitors who ask for reduced motion, the animal is simply there.
-
-   Everything moves with transform and opacity only.
+   A black and white city street at night, with a patch of living jungle in
+   it. The leaves tremble and the city's animal steps out on to the wet
+   stones. assets/beast.js draws the movement on the canvas. Without scripts,
+   without WebGL, and for visitors who ask for reduced motion, the same
+   pictures stand still with the animal in place.
    ========================================================================= */
 
-.beast { position: relative; isolation: isolate; overflow: hidden; background: #0b0c0f; color: #fff;
-  --s: clamp(380px, 43vw, 700px); }
+.beast { position: relative; isolation: isolate; overflow: hidden; background: #0b0c0e; color: #fff; }
+.beast--home { display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - 82px), 940px); }
 /* .hero is a two-column grid elsewhere; here the text is the only column */
 .beast.hero { display: block; }
-.beast--home { display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - 82px), 940px); --s: clamp(420px, min(48vw, 84svh), 800px); }
-.beast--home .hero--matrix { width: 100%; }
-.beast:not(.beast--home) { min-height: calc(var(--s) * .98); }
+.beast .hero--matrix { width: 100%; }
+.beast:not(.beast--home) { min-height: clamp(520px, 40vw, 820px); }
 
-.beast-city { position: absolute; inset: 0; z-index: -3; }
-.beast-city img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.beast-scene { position: absolute; inset: 0; z-index: -2; }
+.beast-scene img, .beast-scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; }
+.beast-scene canvas { opacity: 0; transition: opacity .5s ease; }
+.beast.is-live .beast-scene canvas { opacity: 1; }
+/* The canvas brings the animal in, so its still picture shows only without it */
+.beast-animal { visibility: hidden; }
+.beast.is-still .beast-animal { visibility: visible; }
+@media (scripting: none) { .beast-animal { visibility: visible; } }
+
 /* Keeps the text readable, and settles the edges of the picture */
-.beast::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background: linear-gradient(90deg, rgba(9,10,13,.9) 0%, rgba(9,10,13,.8) 36%, rgba(9,10,13,.28) 60%, transparent 78%),
-    linear-gradient(0deg, rgba(9,10,13,.72), transparent 24%), linear-gradient(180deg, rgba(9,10,13,.5), transparent 20%); }
-
-/* ---- The stage: a square that holds the portal and the animal ----------- */
-.beast-stage { position: absolute; z-index: -1; width: var(--s); height: var(--s); bottom: 2.5%;
-  right: max(1vw, calc(50vw - 780px)); pointer-events: none; }
-.beast-stage img { display: block; width: 100%; height: auto; }
-.beast-glow, .beast-ring, .beast-world { position: absolute; left: 50%; border-radius: 50%; }
-/* The other side: a green, lit depth seen through the ring */
-.beast-world { width: 58%; aspect-ratio: 1; margin-left: -29%; top: 13%;
-  background: radial-gradient(circle at 50% 42%, #d9f7c4 0, #6fbf73 14%, #1f6b4c 38%, #0b3029 66%, #041512 100%); }
-.beast-ring { width: 88%; margin-left: -44%; top: -2%; }
-.beast-glow { width: 120%; aspect-ratio: 2.6; margin-left: -60%; bottom: -6%;
-  background: radial-gradient(closest-side, rgba(112,214,150,.42), rgba(60,160,120,.16) 55%, transparent); }
-.beast-walk { position: absolute; left: 50%; bottom: 5%; width: var(--w, 60%); margin-left: calc(var(--w, 60%) / -2 + var(--dx, 0%)); transform-origin: 50% 100%; }
-/* Contact shadow, then the animal in the wet stones under it */
-.beast-walk::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: -3.5%; height: 9%;
-  background: radial-gradient(closest-side, rgba(0,0,0,.85), transparent); }
-.beast-body { position: relative; transform-origin: 50% 100%; }
-.beast-mirror { position: absolute; left: 0; top: calc(100% - 1.5%); width: 100%; opacity: .34; transform: scaleY(-.6); transform-origin: 50% 0; margin-top: 0; filter: blur(2px);
-  -webkit-mask-image: linear-gradient(0deg, #000, transparent 55%); mask-image: linear-gradient(0deg, #000, transparent 55%); }
-.beast-mirror { top: 98.5%; }
-.beast-mirror img { transform: none; }
-
-/* ---- The entrance ------------------------------------------------------- */
-.beast.is-waiting .beast-world, .beast.is-waiting .beast-ring, .beast.is-waiting .beast-glow, .beast.is-waiting .beast-walk { opacity: 0; }
-.beast.is-in .beast-ring { animation: beastRing 1.5s cubic-bezier(.2,.9,.25,1) both; }
-.beast.is-in .beast-world { animation: beastWorld 1.3s .15s cubic-bezier(.2,.9,.25,1) both; }
-.beast.is-in .beast-glow { animation: beastFade 2.6s .7s ease-out both; }
-.beast.is-in .beast-walk { animation: beastWalk 4.2s .8s cubic-bezier(.35,.1,.3,1) both; }
-.beast.is-in .beast-body { animation: beastStep .84s .8s ease-in-out 5, beastBreath 5.2s 5s ease-in-out infinite; }
-.beast.is-resting * { animation-play-state: paused !important; }
-
-@keyframes beastRing { from { opacity: 0; transform: scale(.05) rotate(-70deg); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
-@keyframes beastWorld { from { opacity: 0; transform: scale(.05); } to { opacity: 1; transform: none; } }
-@keyframes beastFade { from { opacity: 0; } to { opacity: 1; } }
-/* Far away inside the ring, dark; then over its edge and on to the stones */
-@keyframes beastWalk {
-  0% { opacity: 0; transform: translateY(-46%) scale(.3); }
-  14% { opacity: 1; }
-  45% { transform: translateY(-31%) scale(.52); }
-  100% { opacity: 1; transform: none; }
-}
-/* One stride: the weight goes to one side, then to the other */
-@keyframes beastStep {
-  0%, 100% { transform: none; }
-  25% { transform: translate(-1.1%, -1.3%) rotate(-1.1deg); }
-  50% { transform: none; }
-  75% { transform: translate(1.1%, -1.3%) rotate(1.1deg); }
-}
-@keyframes beastBreath { 0%, 100% { transform: none; } 50% { transform: scale(1.008, 1.014); } }
+.beast::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8,9,11,.68) 0%, rgba(8,9,11,.54) 34%, rgba(8,9,11,.1) 54%, transparent 66%),
+    linear-gradient(0deg, rgba(8,9,11,.55), transparent 18%), linear-gradient(180deg, rgba(8,9,11,.45), transparent 18%); }
 
 /* ---- The text over it --------------------------------------------------- */
 .beast h1, .beast .lead, .beast .langs > .mono, .beast .tag--dark { color: #fff; }
+.beast h1, .beast .lead { text-shadow: 0 1px 14px rgba(0,0,0,.75); }
 .beast h1 .accent { color: #CFE3FF; }
 .beast .btn-ghost { color: #fff; background: rgba(12,13,16,.6); border-color: rgba(255,255,255,.55); }
 .beast .chip { background: rgba(12,13,16,.72); color: #fff; }
 .beast .crumbs, .beast .crumbs a { color: rgba(255,255,255,.82); }
 .beast .lead a { color: #CFE3FF; text-decoration: underline; }
 @media (min-width: 901px) {
-  .beast h1 { max-width: min(var(--measure-hero, 900px), 58%); }
-  .beast .lead { max-width: min(var(--measure-lead, 620px), 50%) !important; }
-  .beast .hero-ctas, .beast .chips, .beast .langs { max-width: 54%; }
-  .beast:not(.beast--home) h1 { font-size: clamp(34px, 3.9vw, 58px); }
+  .beast h1 { max-width: min(var(--measure-hero, 900px), 56%); }
+  .beast .lead { max-width: min(var(--measure-lead, 620px), 48%) !important; }
+  .beast .hero-ctas, .beast .chips, .beast .langs { max-width: 50%; }
+  .beast:not(.beast--home) h1 { font-size: clamp(34px, 3.7vw, 56px); }
 }
-
-/* ---- Phones and tablets: the text first, the square under it ------------ */
-@media (max-width: 900px) {
-  .beast, .beast--home { --s: min(92vw, 560px); min-height: 0; display: block; padding-bottom: calc(var(--s) * 1.02); }
-  .beast-city { top: auto; height: calc(var(--s) * 1.5); }
-  .beast-city img { object-position: 72% 78%; }
-  .beast::before { top: auto; height: calc(var(--s) * 1.5 + 1px);
-    background: linear-gradient(180deg, #0b0c0f 0%, rgba(11,12,15,.72) 24%, rgba(11,12,15,.1) 50%, transparent 80%, rgba(9,10,13,.5)); }
-  .beast-stage { right: auto; left: 50%; margin-left: calc(var(--s) / -2); bottom: 3%; }
-}
-
-@media (prefers-reduced-motion: reduce) { .beast * { animation: none !important; } }
 
 /* About: the square is a band of its own under the portrait */
-.beast--band.beast { --s: clamp(420px, 44vw, 680px); min-height: calc(var(--s) * 1.02); }
-.beast--band::before { background: linear-gradient(0deg, rgba(9,10,13,.6), transparent 26%), linear-gradient(180deg, var(--dark) 0, transparent 26%); }
-.beast--band .beast-stage { right: auto; left: 50%; margin-left: calc(var(--s) / -2); }
-@media (max-width: 900px) { .beast--band.beast { --s: min(92vw, 560px); padding-bottom: 0; min-height: calc(var(--s) * 1.15); } .beast--band .beast-city { height: 100%; } }
+.beast--band.beast { min-height: clamp(460px, 46vw, 860px); }
+.beast--band::before { background: linear-gradient(180deg, var(--dark) 0, transparent 22%), linear-gradient(0deg, rgba(8,9,11,.5), transparent 20%); }
+
+/* ---- Phones and tablets: the text first, the street under it ------------ */
+@media (max-width: 900px) {
+  .beast, .beast--home, .beast:not(.beast--home) { --shot: min(104vw, 720px); min-height: 0; display: block; padding-bottom: calc(var(--shot) * .9); }
+  .beast-scene { top: auto; height: var(--shot); }
+  .beast-scene img, .beast-scene canvas { object-position: 50% 60%; }
+  .beast::before { top: auto; height: calc(var(--shot) + 1px);
+    background: linear-gradient(180deg, #0b0c0e 0%, rgba(11,12,14,.5) 12%, transparent 30%, transparent 82%, rgba(8,9,11,.4)); }
+  .beast--band.beast { padding-bottom: 0; min-height: var(--shot); }
+}

@@ -148,18 +148,16 @@
   <!-- ================= HERO: the raven of London ================= -->
   <!-- assets/beast.css, assets/beast.js -->
   <section class="dark beast" data-beast>
-    <picture class="beast-city" aria-hidden="true">
-      <source media="(max-width: 900px)" srcset="../../images/beasts/paris-m.webp">
-      <img src="../../images/beasts/paris.webp" alt="" width="2000" height="1129" fetchpriority="high">
-    </picture>
-    <div class="beast-stage" aria-hidden="true">
-      <div class="beast-glow"></div>
-      <div class="beast-world"></div>
-      <div class="beast-ring"><img src="../../images/beasts/leaves.webp" alt="" width="1000" height="1000" decoding="async"></div>
-      <div class="beast-walk" style="--w: 46%;">
-        <div class="beast-mirror"><img src="../../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
-        <div class="beast-body"><img src="../../images/beasts/jaguar.webp" alt="" width="729" height="1214" decoding="async"></div>
-      </div>
+    <div class="beast-scene" data-foot="0.7168 0.8261" data-foot-m="0.4723 0.8261" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/paris-m.webp">
+        <img class="beast-city" src="../../images/beasts/paris.webp" alt="" width="1920" height="1080" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/jaguar-m.webp">
+        <img class="beast-animal" src="../../images/beasts/jaguar.webp" alt="" width="1920" height="1080" fetchpriority="low">
+      </picture>
+      <canvas></canvas>
     </div>
     <div class="wrap pt-3">
       <nav class="crumbs" aria-label="Ścieżka nawigacji">
