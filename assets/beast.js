@@ -11,7 +11,8 @@
 
    The film loads after the page has loaded, plays once without sound, and the
    loop takes over. Both rest off screen. Visitors who ask for reduced motion
-   or save data, and browsers that refuse to play, get the last frame.
+   or save data, and browsers that cannot play it within 10 seconds, get the
+   last frame.
    ========================================================================= */
 
 (function () {
@@ -39,14 +40,16 @@
     var m = scene.querySelector('.beast-city').currentSrc.match(/^(.*?)(-m)?\.webp/);
     if (!m) { still(); return; }
     var end = (m[2] || '') + '.mp4';
-    var film = video(m[1] + end), idle = null, now = film, visible = false;
+    var film = video(m[1] + end), idle = null, now = film, visible = false, wait = 0;
 
     function update() {
       if (!visible || document.hidden) { now.pause(); return; }
       var p = now.play();
       if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') fail(); });
+      // A film that cannot start would leave the street empty: show the animal
+      if (!wait) wait = setTimeout(function () { if (!film.classList.contains('is-on')) fail(); }, 10000);
     }
-    function fail() { seen.disconnect(); film.remove(); if (idle) idle.remove(); still(); }
+    function fail() { clearTimeout(wait); document.removeEventListener('visibilitychange', update); seen.disconnect(); film.remove(); if (idle) idle.remove(); still(); }
 
     var seen = new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; update(); }, { threshold: 0.15 });
     document.addEventListener('visibilitychange', update);
