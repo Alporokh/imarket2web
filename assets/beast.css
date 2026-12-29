@@ -11,6 +11,8 @@
 
 .beast { position: relative; isolation: isolate; overflow: hidden; background: #0b0c0f; color: #fff;
   --s: clamp(380px, 43vw, 700px); }
+/* .hero is a two-column grid elsewhere; here the text is the only column */
+.beast.hero { display: block; }
 .beast--home { display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - 82px), 940px); --s: clamp(420px, min(48vw, 84svh), 800px); }
 .beast--home .hero--matrix { width: 100%; }
 .beast:not(.beast--home) { min-height: calc(var(--s) * .98); }
