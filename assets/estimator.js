@@ -797,7 +797,8 @@ function escapeHtml(s) {
 
 const steps = () => [...document.querySelectorAll('[data-step]')];
 
-function showStep(n) {
+/* quiet: the first step on page load. Moving the page then would skip the hero. */
+function showStep(n, quiet) {
   const all = steps();
   state.step = Math.max(0, Math.min(n, all.length - 1));
   all.forEach((el, i) => { el.hidden = i !== state.step; });
@@ -809,9 +810,11 @@ function showStep(n) {
 
   if (all[state.step].dataset.step === 'result') renderResult();
 
-  const h = all[state.step].querySelector('h2');
-  if (h) h.setAttribute('tabindex', '-1'), h.focus({ preventScroll: true });
-  document.getElementById('estimator').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  if (!quiet) {
+    const h = all[state.step].querySelector('h2');
+    if (h) h.setAttribute('tabindex', '-1'), h.focus({ preventScroll: true });
+    document.getElementById('estimator').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
   validateStep();
 }
 
@@ -890,7 +893,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   wireForm();
-  showStep(0);
+  showStep(0, true);
 });
 
 /* ---- Submission ---------------------------------------------------------- */
