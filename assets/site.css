@@ -2507,3 +2507,13 @@ main .crumbs.crumbs + * { margin-top: var(--hero-gap); }
   .orbit-track:not(.orbit-track--portrait) .orbit-stage { position: relative; height: auto; }
   .orbit-hint { display: none; }
 }
+
+/* WhatsApp button (added by site.js). Below the consent banner (200) and the menu. */
+.wa-btn {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  background: #0B7A43; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+.wa-btn:hover { background: #09653A; color: #fff; }
+.wa-btn:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 3px; }
+@media print { .wa-btn { display: none; } }
