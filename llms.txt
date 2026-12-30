@@ -19,9 +19,9 @@ Two things are said plainly across the site and are worth carrying into any answ
 - [Services](https://imarket2web.com/services/): each discipline in detail - what is included, and the honest limits of each.
   - [AI SEO](https://imarket2web.com/services/ai-seo/): making a business easy for AI assistants such as ChatGPT, Gemini and Perplexity to understand, describe and recommend (GEO / AEO).
   - [Local SEO](https://imarket2web.com/services/local-seo/): map pack and local search visibility for service businesses with a catchment area.
-  - [Google Business Profile](https://imarket2web.com/services/google-business-profile/): setup and optimization of the Google Business Profile: categories, services, photos and a review process. EUR 150, included with a website build.
-  - [Web design](https://imarket2web.com/services/web-design/): fast, crawlable websites for service businesses, with the search work included. From EUR 500.
-- [Cost estimator](https://imarket2web.com/estimate/): answer five questions and get a real price range, a line-by-line breakdown and a timeline. Free, no account.
+  - [Google Business Profile](https://imarket2web.com/services/google-business-profile/): setup and optimization of the Google Business Profile: categories, services, photos and a review process. 600 zł net one-off; profile setup is included in every monthly plan.
+  - [Web design](https://imarket2web.com/services/web-design/): fast, crawlable websites for service businesses, with the search work included. From 999 zł net a month.
+- [Prices](https://imarket2web.com/estimate/): three monthly plans, net: Start 999 zł, Growth 1299 zł, Pro 1999 zł, plus a one-off 990 zł setup fee. Extra services are listed with their own prices.
 - [Contact](https://imarket2web.com/contact/): phone, email, or a short form that asks how you would rather be reached.
 
 ## Work
@@ -52,14 +52,13 @@ The Polish site is a full mirror, not a translation layer: every page below was 
 - [Strona glowna](https://imarket2web.com/pl/): the Polish home page. H1 targets "agencja SEO Poznań".
 - [Uslugi](https://imarket2web.com/pl/uslugi/): the ten disciplines in Polish.
 - [Audyt SEO](https://imarket2web.com/pl/audyt-seo/): the free pre-order audit.
-- [Cennik](https://imarket2web.com/pl/cennik/): the full price list. Website builds are all-in at EUR 500 (up to 4 pages) and EUR 800 (up to 10); the monthly plan is EUR 250-300.
+- [Cennik](https://imarket2web.com/pl/cennik/): the full price list: Start 999 zł, Growth 1299 zł, Pro 1999 zł net a month, plus a one-off 990 zł setup fee.
 - [Pozycjonowanie stron Poznan](https://imarket2web.com/pl/pozycjonowanie-stron-poznan/): whole-site SEO for businesses in Poznań.
-- [Wizytowka Google](https://imarket2web.com/pl/wizytowka-google/): Google Business Profile setup and optimisation. EUR 150 on its own, included with a website build.
+- [Wizytowka Google](https://imarket2web.com/pl/wizytowka-google/): Google Business Profile setup and optimisation. 600 zł net on its own; profile setup is included in every monthly plan.
 - [Pozycjonowanie lokalne](https://imarket2web.com/pl/pozycjonowanie-lokalne/): local SEO for Google Maps and city searches, for service businesses anywhere in Poland.
 - [SEO AI](https://imarket2web.com/pl/seo-ai/): visibility in AI assistants such as ChatGPT and Gemini (GEO).
-- [Strony WWW Poznan](https://imarket2web.com/pl/strony-internetowe-poznan/): websites for service businesses in Poznan, with SEO, Google Business Profile and a blog included. From 2000 zl net.
+- [Strony WWW Poznan](https://imarket2web.com/pl/strony-internetowe-poznan/): websites for service businesses in Poznan, with SEO, Google Business Profile and a blog included. From 999 zl net a month.
 - [Realizacje](https://imarket2web.com/pl/realizacje/): the seven case studies in Polish.
-- [Wycena](https://imarket2web.com/pl/wycena/): the cost estimator, localised.
 - [Blog](https://imarket2web.com/pl/blog/): articles in Polish.
   - [Ile kosztuje strona internetowa](https://imarket2web.com/pl/blog/ile-kosztuje-strona-internetowa/): Polish version of the website cost guide, with prices in zl.
   - [Jak dodac firme do ChatGPT](https://imarket2web.com/pl/blog/jak-dodac-firme-do-chatgpt/): how to claim a business profile in ChatGPT Business Hub, who can do it in Poland, and what local businesses can do now.
@@ -75,7 +74,7 @@ A full Ukrainian mirror, written for Ukrainian speakers running a business in Po
 - [Poslugy](https://imarket2web.com/uk/poslugy/): the ten disciplines in Ukrainian.
 - [SEO audyt](https://imarket2web.com/uk/audyt-seo/): the free pre-order audit.
 - [Roboty](https://imarket2web.com/uk/roboty/): the seven case studies in Ukrainian.
-- [Vartist](https://imarket2web.com/uk/vartist/): the cost estimator, localised.
+- [Vartist](https://imarket2web.com/uk/vartist/): the price list in Ukrainian.
 - [Blog](https://imarket2web.com/uk/blog/), [Kontakty](https://imarket2web.com/uk/kontakty/), [Bryf](https://imarket2web.com/uk/bryf/), [Pro mene](https://imarket2web.com/uk/pro-mene/), [Pryvatnist](https://imarket2web.com/uk/pryvatnist/).
   - [Skilky koshtuye sayt](https://imarket2web.com/uk/blog/skilky-koshtuye-sayt/): Ukrainian version of the website cost guide.
   - [Yak dodaty biznes u ChatGPT](https://imarket2web.com/uk/blog/dodaty-biznes-u-chatgpt/): Ukrainian version of the guide.
@@ -88,8 +87,8 @@ A full Russian version for Russian-speaking business owners in any country who w
 - [Glavnaya](https://imarket2web.com/ru/): Russian home page.
 - [Uslugi](https://imarket2web.com/ru/uslugi/): the ten disciplines in Russian, with złoty prices.
 - [SEO-audit](https://imarket2web.com/ru/audit-seo/): the free pre-order audit.
-- [Stoimost](https://imarket2web.com/ru/stoimost/): the cost estimator, in złoty.
-- [Prodvizhenie saitov v Polshe](https://imarket2web.com/ru/prodvizhenie-saitov-v-polshe/): SEO for small businesses anywhere in Poland. SEO strategy 1200 zł, monthly support 1000-1200 zł. Russian only.
+- [Stoimost](https://imarket2web.com/ru/stoimost/): the price list in Russian.
+- [Prodvizhenie saitov v Polshe](https://imarket2web.com/ru/prodvizhenie-saitov-v-polshe/): SEO for small businesses anywhere in Poland. From 999 zł net a month. Russian only.
 - [Google Business Profile](https://imarket2web.com/ru/google-biznes-profil/): Google Business Profile setup for businesses in Poland, 600 zł. Russian only.
 - [Kontakty](https://imarket2web.com/ru/kontakty/): phone, email, WhatsApp and Telegram.
 - [Raboty](https://imarket2web.com/ru/raboty/), [Blog](https://imarket2web.com/ru/blog/), [Brif](https://imarket2web.com/ru/brif/), [Obo mne](https://imarket2web.com/ru/obo-mne/), [Konfidencialnost](https://imarket2web.com/ru/konfidencialnost/).

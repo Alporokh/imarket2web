@@ -1,0 +1,36 @@
+/* Price tiers and extras on the four price pages:
+   pl/cennik, estimate, uk/vartist, ru/stoimost. */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; align-items: stretch; }
+.plan { display: flex; flex-direction: column; padding: var(--pad-card); }
+.plan--on { border: 2px solid var(--blue); background: var(--blue-tint); }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 30px; }
+.plan-top h3 { font-size: 24px; line-height: 1.1; }
+.plan--on .plan-top .chip { background: var(--blue); color: #fff; font-weight: 600; }
+.plan-price { font-size: 16px; color: var(--text-2); margin-top: 16px; }
+.plan-price .d { font-size: clamp(36px, 3.2vw, 46px); line-height: 1; color: var(--ink); white-space: nowrap; }
+.plan-fee { font-size: 14px; color: var(--text-2); margin-top: 8px; }
+.plan-who { font-size: 16px; line-height: 1.45; font-weight: 600; color: var(--ink-2); margin-top: 20px; }
+.plan-list { list-style: none; margin: 16px 0 28px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.plan-list li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.45; color: var(--text-2); }
+.plan-list li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 11px; height: 6px; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+.plan .btn { margin-top: auto; }
+.plan-btn { background: transparent; color: var(--blue); }
+.plan-btn:hover { background: var(--blue); color: #fff; }
+.plan-note { font-size: 15px; line-height: 1.55; color: var(--text); margin-top: 22px; max-width: var(--measure-text); }
+.plan-free { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: var(--pad-card); margin-top: 28px; }
+.plan-free h3 { font-size: 22px; line-height: 1.2; }
+.plan-free p { font-size: 16px; line-height: 1.5; color: var(--text); margin-top: 6px; }
+.plan-free .btn { flex: none; }
+.extras { margin: 28px 0 0; max-width: 860px; }
+.extras > div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.extras dt { font-size: 17px; line-height: 1.45; color: var(--ink-2); }
+.extras dt a { color: var(--blue); text-decoration: underline; }
+.extras dd { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+@media (max-width: 960px) {
+  .plans { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .plan-free { flex-direction: column; align-items: stretch; }
+  .extras > div { gap: 16px; }
+  .extras dt, .extras dd { font-size: 16px; }
+}
