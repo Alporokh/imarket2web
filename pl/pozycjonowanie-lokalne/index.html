@@ -50,6 +50,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../../assets/site.css?v=2026-12-30">
+  <link rel="stylesheet" href="../../assets/beast.css?v=2027-01-10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -148,8 +149,19 @@
 </header>
 <main id="main">
 
-  <!-- ================= HERO ================= -->
-  <section class="hero dark" data-fireworks>
+  <!-- ================= HERO: the goose of Wrocław ================= -->
+  <!-- assets/beast.css, assets/beast.js -->
+  <section class="dark beast hero" data-beast>
+    <div class="beast-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/wroclaw-m.webp">
+        <img class="beast-city" src="../../images/beasts/wroclaw.webp" alt="" width="1344" height="768" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/wroclaw-still-m.webp">
+        <img class="beast-still" src="../../images/beasts/wroclaw-still.webp" alt="" width="1344" height="768" loading="lazy">
+      </picture>
+    </div>
     <div class="wrap">
       <nav class="crumbs" aria-label="Ścieżka nawigacji">
         <a href="../">Strona główna</a><span>/</span><a href="../uslugi/">Usługi</a><span>/</span><span aria-current="page">Pozycjonowanie lokalne</span>
@@ -471,7 +483,7 @@
 </footer>
 
 <script src="../../assets/site.js?v=2026-12-30" defer></script>
-<script src="../../assets/fireworks.js?v=2026-12-27" defer></script>
+<script src="../../assets/beast.js?v=2027-01-10" defer></script>
 <script src="../../assets/consent.js?v=2026-09-28" defer></script>
 <script src="../../assets/contact.js?v=2026-12-18" defer></script>
 </body>

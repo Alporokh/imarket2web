@@ -62,11 +62,10 @@
 
   <link rel="preload" href="./assets/fonts/jura-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- The hero's still. The two media queries mirror snow.css. -->
-  <link rel="preload" as="image" href="./images/snow/city-tall.webp" media="(max-width: 800px), (max-aspect-ratio: 4/5)" fetchpriority="high">
-  <link rel="preload" as="image" href="./images/snow/city.webp" media="(min-width: 800.1px) and (min-aspect-ratio: 4001/5000)" fetchpriority="high">
+  <link rel="preload" as="image" href="./images/beasts/paris-m.webp" media="(max-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./images/beasts/paris.webp" media="(min-width: 900.1px)" fetchpriority="high">
   <link rel="stylesheet" href="./assets/site.css?v=2026-12-30">
-  <link rel="stylesheet" href="./assets/snow.css?v=2026-12-27">
+  <link rel="stylesheet" href="./assets/beast.css?v=2027-01-10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -330,9 +329,19 @@
 
 <main id="main">
 
-  <!-- ================= HERO ================= -->
-  <!-- One picture with falling snow: assets/snow.css, assets/snow.js -->
-  <section class="dark snow" data-snow>
+  <!-- ================= HERO: the jaguar in Paris ================= -->
+  <!-- assets/beast.css, assets/beast.js -->
+  <section class="dark beast beast--home" data-beast>
+    <div class="beast-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 900px)" srcset="./images/beasts/paris-m.webp">
+        <img class="beast-city" src="./images/beasts/paris.webp" alt="" width="1344" height="768" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 900px)" srcset="./images/beasts/paris-still-m.webp">
+        <img class="beast-still" src="./images/beasts/paris-still.webp" alt="" width="1344" height="768" loading="lazy">
+      </picture>
+    </div>
     <div class="wrap hero--matrix">
       <p class="tag tag--dark tag--h1">One-person studio · Poznań</p>
       <h1 class="d h1">Internet marketing services - <span class="accent">SEO &amp; AI</span></h1>
@@ -348,8 +357,6 @@
         <span class="chip">English</span><span class="chip">Ukrainian</span><span class="chip">Russian</span><span class="chip">Polish</span><span class="chip chip--any">Content in any language</span>
       </div>
     </div>
-
-    <canvas aria-hidden="true"></canvas>
   </section>
 
   <!-- ================= 01 SERVICES ================= -->
@@ -747,10 +754,10 @@
 </footer>
 
 <script src="./assets/site.js?v=2026-12-30" defer></script>
+<script src="./assets/beast.js?v=2027-01-10" defer></script>
 <script src="./assets/contact.js?v=2026-12-18" defer></script>
 <script src="./assets/consent.js?v=2026-09-27" defer></script>
 <script src="./assets/scrub.js?v=2026-09-27" defer></script>
-<script src="./assets/snow.js?v=2026-12-27" defer></script>
 <script src="./assets/shuffle.js?v=2026-09-27" defer></script>
 <script src="./assets/book.js?v=2026-09-27" defer></script>
 <script src="./assets/lightwave.js?v=2026-09-27" defer></script>

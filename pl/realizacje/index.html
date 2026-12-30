@@ -53,6 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../../assets/site.css?v=2026-12-30">
+  <link rel="stylesheet" href="../../assets/beast.css?v=2027-01-10">
   <link rel="stylesheet" href="../../assets/cases-map.css?v=2026-12-28">
   <script type="application/ld+json">
   {
@@ -194,14 +195,20 @@
 
 <main id="main">
 
-  <!-- ================= HERO: EU MAP OVER POZNAŃ ================= -->
-  <section class="cmap dark" aria-label="Realizacje">
-    <picture class="cmap-photo" aria-hidden="true">
-      <source media="(max-width: 900px)" srcset="../../images/cases/poznan-m.webp">
-      <img src="../../images/cases/poznan.webp" srcset="../../images/cases/poznan-1300.webp 1300w, ../../images/cases/poznan.webp 2200w" sizes="100vw" alt="" width="2200" height="1103" fetchpriority="high">
-    </picture>
-    <div class="cmap-in wrap">
-      <div class="cmap-copy">
+  <!-- ================= HERO: the goats of Poznań ================= -->
+  <!-- assets/beast.css, assets/beast.js -->
+  <section class="dark beast" data-beast aria-label="Realizacje">
+    <div class="beast-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/poznan-m.webp">
+        <img class="beast-city" src="../../images/beasts/poznan.webp" alt="" width="1344" height="768" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/poznan-still-m.webp">
+        <img class="beast-still" src="../../images/beasts/poznan-still.webp" alt="" width="1344" height="768" loading="lazy">
+      </picture>
+    </div>
+    <div class="wrap page-hero">
         <nav class="crumbs" aria-label="Ścieżka nawigacji">
         <a href="../../pl/">Strona główna</a><span>/</span><span aria-current="page">Realizacje</span>
         </nav>
@@ -215,6 +222,11 @@
         <a href="../../pl/uslugi/" class="btn-ghost">Zobacz usługi</a>
         </div>
       </div>
+  </section>
+
+  <!-- ================= EU MAP ================= -->
+  <section class="cmap cmap--plain dark">
+    <div class="wrap">
       <div class="cmap-map">
         <div>
           <img src="../../images/cases/eu.svg" alt="Mapa Unii Europejskiej" width="850" height="791">
@@ -484,6 +496,7 @@
 </footer>
 
 <script src="../../assets/site.js?v=2026-12-30" defer></script>
+<script src="../../assets/beast.js?v=2027-01-10" defer></script>
 <script src="../../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../../assets/contact.js?v=2026-12-18" defer></script>
 <script src="../../assets/shuffle.js?v=2026-09-27" defer></script>

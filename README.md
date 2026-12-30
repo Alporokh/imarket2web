@@ -272,8 +272,7 @@ makes it a "simple" request, which skips the preflight entirely. Do not add a
 
 ## Insights (`/insights/` and the three blogs)
 
-The hero is a map of Europe with Santa flying over it (`assets/europe.js`,
-`assets/europe.css`, `images/europe/`). EU members are blue. Gold marks the ten
+Under the hero is a map of Europe (`assets/europe.css`, `images/europe/map.svg`). EU members are blue. Gold marks the ten
 countries on their way in: the nine official candidates plus Kosovo, which has
 applied (European Commission enlargement package, November 2026).
 
@@ -282,36 +281,45 @@ applied (European Commission enlargement package, November 2026).
   swap it in. Kosovo comes from the default edition.
 - When a country joins, move its `<path>` in `map.svg` to the blue group and
   change the counts and the image description on all four pages.
-- After the holidays, remove the `europe-santa` image and the `europe.js` script
-  tag from the four pages. The map stays.
 
 **To publish the first article:** delete the `.empty-state` block in
 `insights/index.html` and uncomment the article grid below it. Each article is
 its own folder, e.g. `insights/why-one-page-per-treatment/index.html`.
 
-## Hero - the snowy city
+## Heroes - a city and its animal
 
-The four home pages open on one picture of a snowy old-town street at dusk,
-with falling snow and white text over it.
+Every main page opens on a black and white city at night. A place full of colour
+opens on the right, and the animal that stands for the city walks out of it.
 
-- `assets/snow.css` holds the picture, the shading behind the text and the text
-  colours. `images/snow/city.webp` is the wide picture, `city-tall.webp` the one
-  for phones. Both were made with Nano Banana 2.
-- `assets/snow.js` draws the snow on a canvas. It starts after the page has
-  loaded, stops off screen, and does not run for visitors who ask for reduced
-  motion.
-- Both pictures are preloaded in the `<head>` of the home pages; the media
-  queries there must match the ones in `snow.css`.
+| City file | Animal | Pages (all four languages) |
+|-----------|--------|----------------------------|
+| `paris` | jaguar | home |
+| `kyiv` | lion | about (a band under the portrait) |
+| `notre-dame` | gargoyle | web design |
+| `prague` | rooster | Google Business Profile |
+| `london` | corgi | AI SEO |
+| `poznan` | goats | case studies, SEO in Poznań |
+| `warsaw` | basilisk | services overview, website promotion in Poland |
+| `wroclaw` | goose | local SEO |
+| `new-york` | bull | price pages |
+| `berlin` | bear | free audit |
+| `munich` | boar | insights and the blogs |
+| `antwerp` | dog | contact |
+| `krakow` | dragon | project brief |
 
-The scroll-driven walk past the clients' shops was removed on 2026-12-27; it is
-in the git history (`assets/walk.js`).
+- `assets/beast.js` plays the film once after the page has loaded, then a short
+  loop of the animal standing there. `assets/beast.css` is the layout and the
+  shade behind the text.
+- Each city has eight files in `images/beasts/`: `<city>.webp` (the empty
+  street, shown first), `<city>.mp4` (the film), `<city>-idle.mp4` (the loop)
+  and `<city>-still.webp` (the last frame), and the same four with `-m` for
+  phones. The script finds them by the name of the first picture.
+- Visitors who ask for reduced motion or save data get the last frame.
+- The films were made with Canva AI. Files are cached by name, so replace a film
+  under a new name.
 
-## Service heroes - fireworks
-
-`assets/fireworks.js` puts fireworks behind the text of any hero marked
-`data-fireworks`: all service pages, the services overview and the free audit
-page, in every language. It starts after the page has loaded and rests 40
-seconds after the last input. To end the show, remove the script tag.
+The snowy city, the falling snow, Santa and the fireworks were the holiday
+version of December 2026. They are in the git history.
 
 ## Section 05 - the eight steps shuffle and deal
 
@@ -637,7 +645,7 @@ particle grid cannot be finer than the pixels it samples.
 
 ### The estimate scene
 
-The price calculators had this scene until December 2026 and are plain dark now.
+The price pages had this scene until December 2026; they open on the New York bull now.
 `/estimate/` used `images/earth-beauty-hero.webp` (2400x1029, 99 KB), the work
 page keeps `orbit-scene.webp`. Each page sets its own via `--orbit-img` and the
 canvas `data-src`.
@@ -747,9 +755,9 @@ shapes; squeezing the brief into the Leads columns would have lost most of it.
 
 ### The services hero
 
-A plain dark sky: twinkling lights (`assets/twinkle.js`) and the holiday
-fireworks. The earlier scene with the Earth, the moon and two glowing portals
-was removed in December 2026; it is in git history if it is ever wanted back.
+The Warsaw basilisk, see "Heroes - a city and its animal". The earlier scene
+with the Earth, the moon and two glowing portals was removed in December 2026;
+it is in git history if it is ever wanted back.
 
 ## Lists
 

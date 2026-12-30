@@ -1,0 +1,73 @@
+/* =========================================================================
+   City animals - the hero of every main page
+   -------------------------------------------------------------------------
+   A black and white city street at night. A sunny portal opens in it, the
+   jungle spills out and the city's animal steps on to the wet stones.
+   It is a film: assets/beast.js plays it over the picture of the empty
+   street. Without scripts, and for visitors who ask for reduced motion,
+   .beast-still shows the film's last frame.
+   ========================================================================= */
+
+.beast { position: relative; isolation: isolate; overflow: hidden; background: #0b0c0e; color: #fff; }
+.beast--home { display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100svh - 82px), 940px); }
+/* .hero is a two-column grid elsewhere; here the text is the only column */
+.beast.hero { display: block; }
+.beast .hero--matrix { width: 100%; }
+.beast:not(.beast--home) { min-height: clamp(520px, 40vw, 820px); }
+/* The film alone, with no text over it: tall enough to show the landmark's top */
+@media (min-width: 900.1px) {
+  .beast--band.beast { min-height: min(54vw, 100svh - 82px); }
+  .beast--band .beast-scene img, .beast--band .beast-scene video { object-position: 50% 30%; }
+  .beast--band.beast::before { background: linear-gradient(0deg, rgba(8,9,11,.4), transparent 14%); }
+}
+
+.beast-scene { position: absolute; inset: 0; z-index: -2; }
+.beast-scene img, .beast-scene video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+/* The basilisk is the tallest: keep its comb in the picture on wide screens */
+@media (min-width: 901px) { .beast:has(.beast-city[src*="warsaw"]) :is(.beast-scene img, .beast-scene video) { object-position: 50% 32%; } }
+.beast-scene video { opacity: 0; pointer-events: none; }
+.beast-scene video.is-on { opacity: 1; }
+/* Not shown, so not downloaded either, unless it is needed */
+.beast-scene .beast-still { display: none; }
+.beast.is-still .beast-still { display: block; }
+@media (scripting: none) { .beast-scene .beast-still { display: block; } }
+
+/* Keeps the text readable, and settles the edges of the picture */
+.beast::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8,9,11,.68) 0%, rgba(8,9,11,.54) 34%, rgba(8,9,11,.1) 54%, transparent 66%),
+    linear-gradient(0deg, rgba(8,9,11,.55), transparent 18%); }
+/* Most landmarks stand partly behind the text, so the shade reaches further than in Paris and Kyiv */
+@media (min-width: 901px) {
+  .beast:not(:has(.beast-city[src*="paris"], .beast-city[src*="kyiv"]))::before {
+    background: linear-gradient(90deg, rgba(8,9,11,.74) 0%, rgba(8,9,11,.7) 42%, rgba(8,9,11,.5) 49%, transparent 60%),
+      linear-gradient(0deg, rgba(8,9,11,.55), transparent 18%); }
+}
+
+/* ---- The text over it --------------------------------------------------- */
+.beast h1, .beast .lead, .beast .langs > .mono, .beast .tag--dark { color: #fff; }
+.beast h1, .beast .lead { text-shadow: 0 1px 14px rgba(0,0,0,.75); }
+.beast h1 .accent { color: #CFE3FF; }
+.beast .btn-ghost { color: #fff; background: rgba(12,13,16,.6); border-color: rgba(255,255,255,.55); }
+.beast .chip { background: rgba(12,13,16,.72); color: #fff; }
+.beast .crumbs, .beast .crumbs a { color: rgba(255,255,255,.82); }
+.beast .lead a { color: #CFE3FF; text-decoration: underline; }
+@media (min-width: 901px) {
+  .beast h1 { max-width: min(var(--measure-hero, 900px), 56%); }
+  .beast .lead { max-width: min(var(--measure-lead, 620px), 48%) !important; }
+  .beast .hero-ctas, .beast .chips, .beast .langs { max-width: 50%; }
+  .beast:not(.beast--home) h1 { font-size: clamp(34px, 3.7vw, 56px); }
+}
+
+/* About: the square is a band of its own under the portrait */
+.beast--band.beast { min-height: clamp(460px, 46vw, 860px); }
+.beast--band::before { background: linear-gradient(180deg, var(--dark) 0, transparent 22%), linear-gradient(0deg, rgba(8,9,11,.5), transparent 20%); }
+
+/* ---- Phones and tablets: the text first, the street under it ------------ */
+@media (max-width: 900px) {
+  .beast, .beast--home, .beast:not(.beast--home) { --shot: min(104vw, 720px); min-height: 0; display: block; padding-bottom: calc(var(--shot) * .9); }
+  .beast-scene { top: auto; height: var(--shot); }
+  .beast-scene img, .beast-scene video { object-position: 50% 60%; }
+  .beast::before { top: auto; height: calc(var(--shot) + 1px);
+    background: linear-gradient(180deg, #0b0c0e 0%, rgba(11,12,14,.5) 12%, transparent 30%, transparent 82%, rgba(8,9,11,.4)); }
+  .beast--band.beast { padding-bottom: 0; min-height: var(--shot); }
+}

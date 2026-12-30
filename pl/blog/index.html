@@ -53,6 +53,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="manifest" href="/site.webmanifest?v=2">
   <link rel="stylesheet" href="../../assets/site.css?v=2026-12-30">
+  <link rel="stylesheet" href="../../assets/beast.css?v=2027-01-10">
   <link rel="stylesheet" href="../../assets/europe.css?v=2026-12-27">
   <script type="application/ld+json">
   {
@@ -140,15 +141,20 @@
 
 <main id="main">
 
-  <!-- ================= HERO: SANTA OVER EUROPE ================= -->
-  <section class="europe dark" aria-label="Wprowadzenie do bloga">
-    <div class="europe-map">
-      <img class="europe-land" src="../../images/europe/map.svg" width="1000" height="881"
-           alt="Mapa Europy: 27 krajów UE na niebiesko. Na złoto kraje w drodze do Unii: Ukraina, Mołdawia, Czarnogóra, Albania, Serbia, Macedonia Północna, Bośnia i Hercegowina, Kosowo, Gruzja i Turcja. Nad nimi leci Mikołaj.">
+  <!-- ================= HERO: the boar of Munich ================= -->
+  <!-- assets/beast.css, assets/beast.js -->
+  <section class="dark beast" data-beast aria-label="Wprowadzenie do bloga">
+    <div class="beast-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/munich-m.webp">
+        <img class="beast-city" src="../../images/beasts/munich.webp" alt="" width="1344" height="768" fetchpriority="high">
+      </picture>
+      <picture>
+        <source media="(max-width: 900px)" srcset="../../images/beasts/munich-still-m.webp">
+        <img class="beast-still" src="../../images/beasts/munich-still.webp" alt="" width="1344" height="768" loading="lazy">
+      </picture>
     </div>
-    <canvas class="europe-sky" aria-hidden="true"></canvas>
-    <img class="europe-santa" src="../../images/europe/santa.svg" alt="" width="520" height="150">
-    <div class="europe-copy wrap">
+    <div class="wrap page-hero">
       <nav class="crumbs mb-2" aria-label="Ścieżka nawigacji">
         <a href="../">Strona główna</a><span>/</span><span aria-current="page">Blog</span>
       </nav>
@@ -159,6 +165,16 @@
         <a href="#poradniki" class="btn">Czytaj poradniki <span aria-hidden="true">↓</span></a>
         <a href="../cennik/" class="btn-ghost">Sprawdź, ile to kosztuje</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= EU MAP ================= -->
+  <section class="europe europe--plain dark">
+    <div class="wrap">
+      <div class="europe-map">
+      <img class="europe-land" src="../../images/europe/map.svg" width="1000" height="881"
+           alt="Mapa Europy: 27 krajów UE na niebiesko. Na złoto kraje w drodze do Unii: Ukraina, Mołdawia, Czarnogóra, Albania, Serbia, Macedonia Północna, Bośnia i Hercegowina, Kosowo, Gruzja i Turcja.">
+    </div>
       <ul class="europe-key">
         <li>Kraje UE: 27</li>
         <li>W drodze do UE: 10</li>
@@ -337,8 +353,8 @@
 </footer>
 
 <script src="../../assets/site.js?v=2026-12-30" defer></script>
+<script src="../../assets/beast.js?v=2027-01-10" defer></script>
 <script src="../../assets/consent.js?v=2026-09-27" defer></script>
 <script src="../../assets/contact.js?v=2026-12-18" defer></script>
-<script src="../../assets/europe.js?v=2026-12-27" defer></script>
 </body>
 </html>
